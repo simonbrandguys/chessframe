@@ -66,7 +66,7 @@ def profile_cut(name, pts, height, thick, material):
     me.materials.append(material)
     return o
 
-ebony = wood('ebony', (0.03, 0.017, 0.01, 1), (0.09, 0.048, 0.026, 1), 0.34, 0.5)
+ebony = wood('ebony', (0.006, 0.005, 0.004, 1), (0.022, 0.017, 0.013, 1), 0.36, 0.35)
 box = wood('boxwood', (0.4, 0.26, 0.125, 1), (0.6, 0.43, 0.23, 1), 0.36, 0.45)
 
 FOOT = [(0, 0), (20, 0), (20.6, 1.5), (20.6, 5), (19, 6.6), (17.2, 7.6), (16.6, 9), (17.4, 10.6), (16.2, 12.4), (13.6, 14.6)]
@@ -75,16 +75,16 @@ BISHOP = FOOT + [(10.4, 18), (8.2, 23), (6.9, 31), (6.3, 40), (6.6, 46.5), (9.6,
                  (9.4, 60), (11.6, 66), (12.3, 72), (11.6, 78), (9.6, 84), (6.6, 90), (3.8, 94.4), (2.4, 96.2), (3.3, 97.8), (3.9, 99.8), (3.3, 101.8), (1.9, 103), (0, 103.4)]
 KFOOT = FOOT + [(13.2, 17), (14.6, 19.5), (16.8, 21.5), (17.4, 23), (17.4, 24.5), (0, 24.5)]
 
-b = lathe('bishop', BISHOP, box)
+b = lathe('bishop', BISHOP, ebony)
 # snedskåran i löparens huvud
 bpy.ops.mesh.primitive_cube_add(size=1, location=(0.004, 0, 0.083)); cut = bpy.context.object
 cut.scale = (0.03, 0.05, 0.0022); cut.rotation_euler = (0, math.radians(-52), 0); cut.display_type = 'WIRE'; cut.hide_render = True
 bo = b.modifiers.new('slot', 'BOOLEAN'); bo.object = cut; bo.operation = 'DIFFERENCE'
-b.location = (0.034, 0.05, 0); b.rotation_euler = (0, 0, math.radians(35)); cut.parent = b
+b.location = (0.019, 0.034, 0); b.rotation_euler = (0, 0, math.radians(35)); cut.parent = b
 
 kf = lathe('knightfoot', KFOOT, ebony)
 kh = profile_cut('knighthead', kn, 0.064, 0.016, ebony); kh.location = (0, 0, 0.0245); kh.parent = kf
-kf.location = (-0.03, 0, 0); kf.rotation_euler = (0, 0, math.radians(22))
+kf.location = (-0.014, -0.004, 0); kf.rotation_euler = (0, 0, math.radians(26))
 
 bpy.ops.mesh.primitive_plane_add(size=4, location=(0, 0, 0)); bpy.context.object.is_shadow_catcher = True
 
@@ -92,13 +92,13 @@ def area(loc, size, energy, color=(1, 1, 1), look=(0, 0.02, 0.05)):
     bpy.ops.object.light_add(type='AREA', location=loc); L = bpy.context.object
     L.data.size = size; L.data.energy = energy; L.data.color = color
     L.rotation_euler = (Vector(look) - L.location).to_track_quat('-Z', 'Y').to_euler()
-area((-0.5, -0.3, 0.55), 0.6, 9, (1.0, 0.96, 0.9))      # huvudljus snett uppifrån vänster
-area((0.55, -0.45, 0.2), 0.9, 2.2)                        # utfyllnad
-area((0.25, 0.5, 0.35), 0.5, 5, (1.0, 0.97, 0.93))        # kantljus bakifrån
+area((-0.5, -0.3, 0.55), 0.6, 5.5, (1.0, 0.96, 0.9))      # huvudljus snett uppifrån vänster
+area((0.55, -0.45, 0.2), 0.9, 1.2)                        # utfyllnad
+area((0.3, 0.45, 0.3), 0.5, 8, (1.0, 0.97, 0.93))        # kantljus bakifrån
 world = bpy.data.worlds.new('w'); sc.world = world; world.use_nodes = True
-world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.95, 0.94, 0.92, 1); world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.16
+world.node_tree.nodes['Background'].inputs['Color'].default_value = (0.95, 0.94, 0.92, 1); world.node_tree.nodes['Background'].inputs['Strength'].default_value = 0.1
 
 bpy.ops.object.camera_add(location=(0.02, -0.5, 0.082)); cam = bpy.context.object; sc.camera = cam
-cam.rotation_euler = (Vector((0.004, 0, 0.054)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
+cam.rotation_euler = (Vector((0.002, 0, 0.054)) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 cam.data.lens = 105
 bpy.ops.render.render(write_still=True)
