@@ -373,3 +373,7 @@ input[type=range],.chk input{accent-color:var(--ink)}
 /* Utfällbara delar öppnas och stängs mjukt (höjden animeras av assets/reveal.js). Språkmenyn tonar in. */
 @keyframes cf-pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .langsel[open]>div{animation:cf-pop .22s ease}
+
+/* Brädet säljs inte än: liten etikett på valet och en rad ovanför knappen. */
+.opt em.soon{font-style:normal;font-size:.72em;font-weight:600;letter-spacing:.01em;margin-left:.6em;padding:.2em .6em;border-radius:99px;background:var(--cream);color:var(--espresso-2);white-space:nowrap}
+.soonnote{margin:0 0 12px}

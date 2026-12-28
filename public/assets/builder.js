@@ -102,7 +102,7 @@ function render(){
   ['sizeOpts','frameOpts','themeOpts'].forEach(function(i){$(i).parentNode.hidden=bd});
   ['woodOpts','bsizeOpts'].forEach(function(i){$(i).parentNode.hidden=!bd});
   ['oMoves','oHl','oElo'].forEach(function(i){$(i).parentNode.hidden=bd});
-  if(bd)$('eloRow').hidden=true;$('boardNote').hidden=!bd;
+  if(bd)$('eloRow').hidden=true;$('boardNote').hidden=!bd;$('soonNote').hidden=!bd;$('order').textContent=t(bd?'orderB':'order');
   ['title','sub'].forEach(function(i){$(i).parentNode.hidden=bd});
   $('oFull').parentNode.hidden=!bd;$('oFull').checked=state.fullSet;$('oFullP').textContent='+ '+kr(FULLSET);
   $('capPrice').textContent=kr(price());
@@ -123,7 +123,7 @@ function buildOpts(){
   mk('sizeOpts','size',Object.keys(SIZES),function(k){return SIZES[k].n+', '+kr(SIZES[k].p)});
   mk('frameOpts','frame',Object.keys(FRAMES),function(k){return'<i class="sw" style="--c:'+FRAMES[k].c+'"></i>'+t('frames')[k]+(FRAMES[k].p?' + '+kr(FRAMES[k].p):'')});
   mk('themeOpts','theme',Object.keys(THEMES),function(k){return'<i class="sw two" style="--a:'+THEMES[k].l+';--b:'+(k==='bok'?'#9aa0a6':THEMES[k].d)+'"></i>'+t('themes')[k]});
-  mk('productOpts','product',['print','board'],function(k){return t(k==='print'?'prodPrint':'prodBoard')});
+  mk('productOpts','product',['print','board'],function(k){return k==='print'?t('prodPrint'):t('prodBoard')+'<em class="soon">'+t('soon')+'</em>'});
   mk('woodOpts','wood',Object.keys(WOODS),function(k){return'<i class="sw two" style="--a:'+WOODS[k].l+';--b:'+WOODS[k].d+'"></i>'+t('woods')[k]});
   mk('bsizeOpts','bsize',Object.keys(BSIZES),function(k){return BSIZES[k].n+', '+kr(BSIZES[k].p)});
   mk('psetOpts','pset',PSETS.map(function(p){return p[0]}),function(k){var n=PSETS.filter(function(p){return p[0]===k})[0][1];return'<img alt="" data-set="'+k+'"'+(urls[k]?' src="'+urls[k].wN+'"':'')+'>'+n});
@@ -251,11 +251,11 @@ function start(saved){
   function coMsg(s){$('coMsg').textContent=s;$('coMsg').className='msg'+(s?' err':'')}
   $('order').onclick=function(){
     $('coThumb').innerHTML='<div class="frame" data-f="'+state.frame+'" data-p="'+state.product+'"><div class="glass">'+printSvg()+'</div></div>';
-    $('coSum').innerHTML=$('sum').innerHTML;$('coStep1').hidden=false;$('coStep2').hidden=true;coMsg('');
+    $('coSum').innerHTML=$('sum').innerHTML;var bd=state.product==='board';$('coT').textContent=t(bd?'coTB':'coT');$('coGo').textContent=t(bd?'coGoB':'coGo');$('coStep1').hidden=false;$('coStep2').hidden=true;coMsg('');
     var d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
   };
   function coDone(name){
-    $('coDoneT').textContent=t('coDoneT',{n:name.split(' ')[0]});$('coTest').hidden=!!LEAD;
+    var bd=state.product==='board';$('coDoneT').textContent=t(bd?'coDoneTB':'coDoneT',{n:name.split(' ')[0]});$('coDone1').textContent=t(bd?'coDoneB1':'coDone1');$('coDone2').textContent=t(bd?'coDoneB2':'coDone2');$('coTest').hidden=!!LEAD;
     $('coStep1').hidden=true;$('coStep2').hidden=false;$('coDoneT').focus();
   }
   $('coForm').onsubmit=function(e){
@@ -266,13 +266,13 @@ function start(saved){
     coMsg('');
     if(!LEAD){coDone(name);return}
     var lead={name:name,email:email,lang:LANG,product:state.product,size:bd?BSIZES[state.bsize].n:SIZES[state.size].n,frame:bd?'':state.frame,wood:bd?state.wood:'',
-      board:bd?'':state.theme,pieces:state.pset,fullSet:bd&&state.fullSet,price:price(),title:state.title,subtitle:state.sub,
+      board:bd?'':state.theme,pieces:state.pset,fullSet:bd&&state.fullSet,notify:bd,price:price(),title:state.title,subtitle:state.sub,
       position:CF.arrToFen(current().arr),move:(state.mode==='pgn'&&game&&state.ply>0)?label(state.ply-1):'',pgn:state.mode==='pgn'?state.pgn:''};
     $('coGo').disabled=true;$('coGo').textContent=t('coSending');
     fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(lead)})
       .then(function(r){if(!r.ok)throw new Error('lead');coDone(name)})
       .catch(function(){coMsg(t('coErrSend'))})
-      .then(function(){$('coGo').disabled=false;$('coGo').textContent=t('coGo')});
+      .then(function(){$('coGo').disabled=false;$('coGo').textContent=t(bd?'coGoB':'coGo')});
   };
   $('dlgClose').onclick=$('coClose').onclick=function(){$('dlg').close()};
 }

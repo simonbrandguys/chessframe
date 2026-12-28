@@ -182,6 +182,7 @@ export const PAGES = [
   <li><b>Uppställt i din ställning.</b> Du väljer parti och drag i byggaren, precis som för en tryckt tavla. Vi packar brädet med en bild av ställningen så att du sätter upp pjäserna rätt på ett par minuter.</li>
   <li><b>Ett vanligt bräde när du tar ner det.</b> Lyft ner brädet från väggen och lägg det på bordet, så spelar du på det med vanliga stående pjäser. En uppsättning schackpjäser i trä finns som tillval för 595 kr.</li>
 </ul>
+<p><b>Snart i lager.</b> Brädet går inte att beställa än. Bygg ditt bräde och lämna din e-post, så hör vi av oss när det finns.</p>
 {{cta|Se ditt parti som träbräde|Bygg ditt bräde|product=board}}
 <h2>Storlekar och träslag</h2>
 <div class="tblwrap"><table>
@@ -207,6 +208,7 @@ export const PAGES = [
   <li><b>Set up in your position.</b> You pick the game and the move in the builder, just as for a print. We pack the board with a picture of the position so you can place the pieces correctly in a couple of minutes.</li>
   <li><b>An ordinary board when you take it down.</b> Lift the board off the wall and lay it on the table, and you play on it with ordinary standing pieces. A set of wooden chess pieces is available as an option for 595 SEK.</li>
 </ul>
+<p><b>In stock soon.</b> The board cannot be ordered yet. Build your board and leave your email, and we will tell you when it is available.</p>
 {{cta|See your game as a wooden board|Build your board|product=board}}
 <h2>Sizes and woods</h2>
 <div class="tblwrap"><table>
