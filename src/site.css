@@ -308,7 +308,7 @@ footer{background:linear-gradient(180deg,var(--espresso-2) 0,#150F0C 100%);color
 .chk.addon{background:var(--wall);border-radius:var(--rs);padding:14px 16px;align-items:flex-start;line-height:1.4}
 .chk.addon input{margin-top:2px;flex:none}
 @media(max-width:900px){
-  .wrap{padding:0 20px}
+  .wrap{padding-left:20px;padding-right:20px}
   .studio{padding-top:40px}
   .studio h1{font-size:clamp(44px,12.5vw,60px)}
   .bench{margin-top:36px;gap:20px}
@@ -327,3 +327,28 @@ footer{background:linear-gradient(180deg,var(--espresso-2) 0,#150F0C 100%);color
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
 .topbar .top nav .btn{color:var(--espresso)}
+
+/* Telefon: rubrikerna behåller sitt tomrum och får en storlek som bär sidan. */
+@media(max-width:700px){
+  .art h1{font-size:clamp(36px,9.6vw,48px);line-height:1.02}
+  .art .lead{font-size:18px;margin-top:18px}
+  .art h2{font-size:28px}
+  .how h2,.faq h2,.explore h2,.showcase h2{font-size:clamp(32px,8.6vw,40px);line-height:1.04}
+  .crumbs{padding-top:18px;font-size:13.5px}
+  .showcase h2{margin-top:8px}
+  .cta{padding:24px;flex-direction:column;align-items:flex-start}
+  .gamegrid{margin-top:28px}
+  .moves{font-size:15px}
+}
+
+/* ---------- Hovring: färgen ligger kvar, skuggan växer och ytan lyfter en aning ---------- */
+.btn,.sm,.foldbtn,.opt span,.card.fold,.langsel summary{transition:box-shadow .25s ease,transform .25s ease,background-color .25s ease}
+.btn:hover,.sm.solid:hover,.fold summary:hover .foldbtn{background:linear-gradient(180deg,#2C2420,#1B1512);border-color:#1B1512;color:var(--paper);box-shadow:0 2px 4px rgba(30,24,20,.2),0 16px 34px rgba(30,24,20,.26);transform:translateY(-1px)}
+.btn.ghost:hover{background:transparent;color:var(--ink);box-shadow:var(--sh1)}
+.sm:hover{background:#fff;box-shadow:0 1px 2px rgba(30,24,20,.06),0 8px 20px rgba(30,24,20,.1);transform:translateY(-1px)}
+.sm:disabled:hover{box-shadow:none;transform:none;background:transparent}
+.topbar .btn:hover,.topbar .top nav .btn:hover{background:var(--cream);border-color:var(--cream);color:var(--espresso);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.fold summary:hover{background:transparent}
+.card.fold:hover{box-shadow:var(--sh2)}
+.opt:hover input:not(:checked)+span{box-shadow:0 0 0 1px rgba(30,24,20,.12),0 8px 18px rgba(30,24,20,.1)}
+.tabs button:hover:not([aria-selected="true"]):not([aria-pressed="true"]){background:rgba(255,255,255,.55)}
