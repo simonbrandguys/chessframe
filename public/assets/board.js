@@ -137,22 +137,22 @@
     return out + '</svg>';
   };
 
-  /* Det magnetiska väggbrädet: träram, rutor i två träslag, platta pjäser och en mässingsskylt.
-     m: {arr, flip, coords, wood:{l,d,fr,ink}, title, sub, piece, fonts} */
+  /* Det magnetiska väggbrädet: ett kvadratiskt träbräde med lika bred ram runt om, rutor i två träslag och platta pjäser.
+     m: {arr, flip, coords, wood:{l,d,fr,ink}, piece, piecesLayer} */
   CF.WOODS = {
     lonn: { l: '#E8D2A6', d: '#7B4F2E', fr: '#5B3A25', ink: '#EAD9B6' },
     ek: { l: '#E4CA98', d: '#9A7443', fr: '#B58E57', ink: '#3A2A18' },
     svart: { l: '#E6D6B4', d: '#2E2925', fr: '#1E1B19', ink: '#D9C9A6' }
   };
   CF.wallBoardSvg = function (m) {
-    var W = 300, H = 346, B = 252, x0 = 24, y0 = 24, w = m.wood || CF.WOODS.lonn, id = 'w' + (++uid), esc = CF.esc;
-    var fd = (m.fonts && m.fonts.display) || 'var(--display)', fb = (m.fonts && m.fonts.body) || 'var(--body)';
+    var W = 300, H = 300, B = 252, x0 = 24, y0 = 24, w = m.wood || CF.WOODS.lonn, id = 'w' + (++uid), esc = CF.esc;
+    var fb = (m.fonts && m.fonts.body) || 'var(--body)';
     var o = { colors: w, flip: m.flip, coords: m.coords, coordColor: w.ink, font: fb };
     // Bara pjäserna, på genomskinlig botten: läggs i lager ovanpå brädet i 3D-vyerna.
     if (m.piecesLayer) return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '">' + CF.boardSvg(m.arr, x0, y0, B, { flip: m.flip, piecesOnly: true, piece: m.piece }) + '</svg>';
     var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '"><defs>' +
       '<filter id="' + id + 'g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.32" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 .13  0 0 0 0 .05  1.1 0 0 0 -.3"/></filter>' +
-      '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C580"/><stop offset=".5" stop-color="#B8964E"/><stop offset="1" stop-color="#D8BA72"/></linearGradient></defs>';
+      '</defs>';
     out += '<rect width="' + W + '" height="' + H + '" fill="' + w.fr + '"/>';
     out += CF.boardSvg(m.arr, x0, y0, B, o);
     out += '<rect width="' + W + '" height="' + H + '" filter="url(#' + id + 'g)" opacity=".6" pointer-events="none"/>';
@@ -160,10 +160,6 @@
     out += '<rect x="' + (x0 - 1.5) + '" y="' + (y0 - 1.5) + '" width="' + (B + 3) + '" height="' + (B + 3) + '" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="1.5"/>';
     o.piecesOnly = true; o.piece = m.piece;
     out += '<g style="filter:drop-shadow(0 .9px .7px rgba(0,0,0,.5))">' + CF.boardSvg(m.arr, x0, y0, B, o) + '</g>';
-    var ti = m.title || '', fs = Math.min(8.5, 150 / Math.max(ti.length, 1)), py = y0 + B + 17;
-    out += '<rect x="88" y="' + py + '" width="124" height="' + (m.sub ? 31 : 22) + '" rx="1.2" fill="url(#' + id + 'b)" stroke="#000" stroke-opacity=".35" stroke-width=".5"/>';
-    out += '<text x="150" y="' + (py + 13.5) + '" text-anchor="middle" font-size="' + fs + '" fill="#2A2010" style="font-family:' + fd + ';font-weight:600">' + esc(ti) + '</text>';
-    if (m.sub) out += '<text x="150" y="' + (py + 23.5) + '" text-anchor="middle" font-size="' + Math.min(4.4, 190 / Math.max(m.sub.length, 1)) + '" fill="#2A2010" opacity=".85" style="font-family:' + fb + ';letter-spacing:.04em">' + esc(m.sub) + '</text>';
     return out + '</svg>';
   };
 

@@ -109,3 +109,14 @@
 .figrow figcaption{font-size:14.5px;color:var(--muted);text-align:center}
 .figrow .scene{max-width:340px}
 @media(max-width:820px){.figrow{grid-template-columns:1fr;gap:36px}}
+
+/* Steg 1 är en utfällbar ruta, så att utformningen syns direkt. */
+.card.fold{display:block}
+.fold summary{list-style:none;cursor:pointer;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+.fold summary::-webkit-details-marker{display:none}
+.foldsum{flex:1 1 180px;min-width:0;font-size:15px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.foldbtn{border:1px solid var(--ink);padding:7px 12px;font-size:14px;font-weight:500;border-radius:2px;display:flex;align-items:center;gap:8px}
+.foldbtn::after{content:"";width:7px;height:7px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.fold[open] .foldbtn::after{transform:translateY(2px) rotate(-135deg)}
+.fold summary:hover .foldbtn{background:var(--wall)}
+.foldbody{display:flex;flex-direction:column;gap:14px;margin-top:16px}

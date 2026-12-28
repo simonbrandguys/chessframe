@@ -174,19 +174,18 @@ export const PAGES = [
     body: P(`
 <h2>Så fungerar det</h2>
 <ul>
-  <li><b>Trä, inte tryck.</b> Rutorna är i två träslag och brädet har en massiv ram.</li>
+  <li><b>Ett vanligt schackbräde, fast på väggen.</b> Kvadratiskt, med rutor i två träslag och en lika bred träram runt om.</li>
   <li><b>Platta magnetpjäser.</b> Varje pjäs är en tunn träbricka med klassisk pjäsbild och magnet på baksidan. Den sitter kvar där du sätter den.</li>
   <li><b>Uppställt i din ställning.</b> Du väljer parti och drag i byggaren, precis som för en tryckt tavla. Vi packar brädet med en bild av ställningen så att du sätter upp pjäserna rätt på ett par minuter.</li>
   <li><b>Alla 32 pjäser följer med.</b> Pjäserna som är slagna i din ställning ligger i en påse. Du kan bygga om brädet till ett annat parti när du vill.</li>
-  <li><b>Mässingsskylt.</b> Spelarnas namn, plats och datum graveras på en skylt under brädet.</li>
 </ul>
 {{cta|Se ditt parti som träbräde|Bygg ditt bräde|product=board}}
 <h2>Storlekar och träslag</h2>
 <div class="tblwrap"><table>
 <thead><tr><th>Storlek</th><th>Rutor</th><th>Passar</th><th>Pris</th></tr></thead>
 <tbody>
-<tr><td>40 × 46 cm</td><td>cirka 4 cm</td><td>Arbetsrum, hall, ovanför ett skrivbord</td><td>2 495 kr</td></tr>
-<tr><td>55 × 63 cm</td><td>cirka 6 cm</td><td>Vardagsrum, klubblokal</td><td>3 495 kr</td></tr>
+<tr><td>40 × 40 cm</td><td>cirka 4 cm</td><td>Arbetsrum, hall, ovanför ett skrivbord</td><td>2 495 kr</td></tr>
+<tr><td>55 × 55 cm</td><td>cirka 6 cm</td><td>Vardagsrum, klubblokal</td><td>3 495 kr</td></tr>
 </tbody></table></div>
 <p>Brädet finns i lönn och valnöt, ljus och mörk ek, eller lönn och svartbetsat trä. Pjäsdesignen väljer du bland samma uppsättningar som för trycken.</p>
 <h2>Tavla eller bräde?</h2>
@@ -200,19 +199,18 @@ export const PAGES = [
     `
 <h2>How it works</h2>
 <ul>
-  <li><b>Wood, not print.</b> The squares are in two kinds of wood and the board has a solid frame.</li>
+  <li><b>An ordinary chess board, only on the wall.</b> Square, with squares in two kinds of wood and a wooden border of the same width all round.</li>
   <li><b>Flat magnetic pieces.</b> Each piece is a thin wooden disc with a classic piece figure and a magnet on the back. It stays where you put it.</li>
   <li><b>Set up in your position.</b> You pick the game and the move in the builder, just as for a print. We pack the board with a picture of the position so you can place the pieces correctly in a couple of minutes.</li>
   <li><b>All 32 pieces are included.</b> The pieces that are captured in your position come in a pouch. You can rebuild the board to another game whenever you like.</li>
-  <li><b>Brass plaque.</b> The players' names, place and date are engraved on a plaque below the board.</li>
 </ul>
 {{cta|See your game as a wooden board|Build your board|product=board}}
 <h2>Sizes and woods</h2>
 <div class="tblwrap"><table>
 <thead><tr><th>Size</th><th>Squares</th><th>Suits</th><th>Price</th></tr></thead>
 <tbody>
-<tr><td>40 × 46 cm (about 16 × 18 in)</td><td>about 4 cm</td><td>A study, a hallway, above a desk</td><td>2,495 SEK</td></tr>
-<tr><td>55 × 63 cm (about 22 × 25 in)</td><td>about 6 cm</td><td>A living room, a club room</td><td>3,495 SEK</td></tr>
+<tr><td>40 × 40 cm (about 16 × 16 in)</td><td>about 4 cm</td><td>A study, a hallway, above a desk</td><td>2,495 SEK</td></tr>
+<tr><td>55 × 55 cm (about 22 × 22 in)</td><td>about 6 cm</td><td>A living room, a club room</td><td>3,495 SEK</td></tr>
 </tbody></table></div>
 <p>The board comes in maple and walnut, light and dark oak, or maple and ebonised wood. You choose the piece design from the same sets as for the prints.</p>
 <h2>Print or board?</h2>
@@ -226,11 +224,11 @@ export const PAGES = [
     faq: P([
       ['Sitter pjäserna kvar om någon stöter till brädet?', 'Ja. Magneterna håller pjäserna på plats på en hängande yta, och de flyttas bara när du lyfter dem.'],
       ['Kan jag spela på brädet?', 'Ja. Alla 32 pjäser följer med, så brädet fungerar för ett helt parti. Det passar bäst för långsamma partier, till exempel ett drag om dagen.'],
-      ['Kan jag byta ställning senare?', 'Ja. Flytta pjäserna till en ny ställning när du vill. Skylten under brädet är graverad för partiet du beställde.'],
+      ['Kan jag byta ställning senare?', 'Ja. Flytta pjäserna till en ny ställning när du vill.'],
     ], [
       ['Do the pieces stay put if someone bumps the board?', 'Yes. The magnets hold the pieces in place on a hanging surface, and they only move when you lift them.'],
       ['Can I play on the board?', 'Yes. All 32 pieces are included, so the board works for a whole game. It suits slow games best, for example one move a day.'],
-      ['Can I change the position later?', 'Yes. Move the pieces to a new position whenever you like. The plaque below the board is engraved for the game you ordered.'],
+      ['Can I change the position later?', 'Yes. Move the pieces to a new position whenever you like.'],
     ]),
   },
 

@@ -164,7 +164,7 @@ function wallFigures(lang) {
   return '<div class="figrow">' +
     fig('front', '', obj('width:100%;--d:0px'), u.wallFig) +
     fig('side', '', obj('--d:20px'), u.wallFigSide) +
-    fig('wall', ' style="--s:1.75"', '<div class="floor"></div><div class="sb"><i class="f"></i><i class="t"></i><i class="r"></i></div>' + obj('--w:55;--h:63;--d:5px'), u.wallFigWall) +
+    fig('wall', ' style="--s:1.75"', '<div class="floor"></div><div class="sb"><i class="f"></i><i class="t"></i><i class="r"></i></div>' + obj('--w:55;--h:55;--d:5px'), u.wallFigWall) +
     '</div>';
 }
 

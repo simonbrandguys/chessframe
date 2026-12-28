@@ -20,8 +20,9 @@
     </figure>
 
     <div class="panel">
-      <div class="card">
-        <h3><b>1</b> <span data-t="c1">Parti eller position</span></h3>
+      <details class="card fold" id="gameCard">
+        <summary><h3><b>1</b> <span data-t="c1">Parti eller position</span></h3><span class="foldsum" id="gameSum"></span><span class="foldbtn" data-t="change">Byt</span></summary>
+        <div class="foldbody">
         <div class="tabs" role="tablist">
           <button type="button" role="tab" id="tabPgn" aria-selected="true" data-t="tabPgn">Läs in parti</button>
           <button type="button" role="tab" id="tabPos" aria-selected="false" data-t="tabPos">Ställ upp själv</button>
@@ -52,10 +53,8 @@
           </div>
           <p class="hint" data-t="posTap">Utan mus: tryck på en pjäs och sedan på rutan dit den ska.</p>
         </div>
-      </div>
-
-      <div class="card" id="momentCard">
-        <h3><b>2</b> <span data-t="c2">Välj ögonblicket</span></h3>
+        <div class="grp" id="momentCard" style="gap:12px">
+          <b data-t="c2">Välj ögonblicket</b>
         <p class="now" id="now"></p>
         <input type="range" id="ply" min="0" max="0" value="0" aria-label="Drag">
         <div class="row">
@@ -64,10 +63,12 @@
           <button type="button" class="sm" id="next" data-t="next">Nästa drag</button>
           <button type="button" class="sm" id="last" data-t="last">Slutställning</button>
         </div>
-      </div>
+        </div>
+        </div>
+      </details>
 
       <div class="card">
-        <h3><b>3</b> <span data-t="c3">Utformning</span></h3>
+        <h3><b>2</b> <span data-t="c3">Utformning</span></h3>
         <div class="grp"><b data-t="gProduct">Produkt</b><div class="opts" id="productOpts"></div><p class="hint" id="boardNote" data-t="boardNote" hidden></p></div>
         <div class="grp"><b data-t="gSize">Storlek</b><div class="opts" id="sizeOpts"></div></div>
         <div class="grp"><b data-t="gSize">Storlek</b><div class="opts" id="bsizeOpts"></div></div>
@@ -94,7 +95,7 @@
       </div>
 
       <div class="card">
-        <h3><b>4</b> <span data-t="c4">Beställ</span></h3>
+        <h3><b>3</b> <span data-t="c4">Beställ</span></h3>
         <dl class="sum" id="sum"></dl>
         <p class="hint" data-t="priceNote">Exempelpriser. Leverans 4 till 7 arbetsdagar inom Sverige.</p>
         <button type="button" class="btn" id="order" data-t="order">Beställ tavlan</button>

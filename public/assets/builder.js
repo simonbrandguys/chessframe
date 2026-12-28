@@ -7,7 +7,7 @@ var LANG=document.documentElement.lang==='en'?'en':'sv',BASE=document.documentEl
 var OPERA_END='1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5';
 var SIZES={s:{n:'30 × 40 cm',h:400,p:695},m:{n:'50 × 70 cm',h:420,p:995},l:{n:'70 × 100 cm',h:428,p:1495}};
 var FRAMES={svart:{c:'#1b1b1b',p:0},ek:{c:'#C6A476',p:0},valnot:{c:'#4E3221',p:150},vit:{c:'#F4F4F0',p:0},massing:{c:'#B8964E',p:250}};
-var BSIZES={b40:{n:'40 × 46 cm',p:2495},b55:{n:'55 × 63 cm',p:3495}},WOODS=CF.WOODS;
+var BSIZES={b40:{n:'40 × 40 cm',p:2495},b55:{n:'55 × 55 cm',p:3495}},WOODS=CF.WOODS;
 var START=CF.START,THEMES=CF.THEMES,PSETS=CF.PSETS,fenToArr=CF.fenToArr;
 var state={lang:LANG,mode:'pgn',pgn:'',demo:'opera',ply:-1,board:null,title:'',sub:'',tEdited:false,size:'m',frame:'svart',theme:'filt',pset:'cburnett',moves:true,hl:true,coords:true,flip:false,sv:null,elo:false,eloW:'',eloB:'',product:'print',wood:'lonn',bsize:'b40',view:'front'};
 var game=null,uid=0,urls={},sel=null,drag=null;
@@ -49,7 +49,7 @@ function printSvg(){
     elo:state.elo&&el.length?el.join(' – '):'',moves:(state.mode==='pgn'&&game&&state.moves&&state.ply>0)?movesText(state.ply):'',piece:piece});
 }
 /* Förhandsvisningens vyer: framifrån, från sidan och på en vägg i skala. Mått i cm: bredd, höjd, djup. */
-var DIM={s:[30,40,2.2],m:[50,70,2.5],l:[70,100,3],b40:[40,46,3],b55:[55,63,3.4]};
+var DIM={s:[30,40,2.2],m:[50,70,2.5],l:[70,100,3],b40:[40,40,3],b55:[55,55,3.4]};
 function dim(){return DIM[state.product==='board'?state.bsize:state.size]}
 function fit(){
   var sc=$('scene'),ob=$('obj'),d=dim();
@@ -85,7 +85,9 @@ function render(){
   ['sizeOpts','frameOpts','themeOpts'].forEach(function(i){$(i).parentNode.hidden=bd});
   ['woodOpts','bsizeOpts'].forEach(function(i){$(i).parentNode.hidden=!bd});
   ['oMoves','oHl','oElo'].forEach(function(i){$(i).parentNode.hidden=bd});
-  if(bd)$('eloRow').hidden=true;$('boardNote').hidden=!bd;$('capPrice').textContent=kr(price());
+  if(bd)$('eloRow').hidden=true;$('boardNote').hidden=!bd;
+  ['title','sub'].forEach(function(i){$(i).parentNode.hidden=bd});
+  $('gameSum').textContent=(state.title||t('yours'))+((state.mode==='pgn'&&game&&state.ply>0)?', '+label(state.ply-1):'');$('capPrice').textContent=kr(price());
   var pg=state.mode==='pgn';
   $('pgnPane').hidden=!pg;$('posPane').hidden=pg;$('momentCard').hidden=!pg||!game;
   $('tabPgn').setAttribute('aria-selected',pg);$('tabPos').setAttribute('aria-selected',!pg);
@@ -188,7 +190,7 @@ function start(saved){
   loadSet(state.pset).then(render,function(){msg('psetMsg',t('ePieces'),true)}).then(function(){PSETS.forEach(function(p){loadSet(p[0]).catch(function(){})})});
 
   
-  $('tabPgn').onclick=function(){state.mode='pgn';sel=null;msg('fenMsg','');render()};
+  $('tabPgn').onclick=function(){state.mode='pgn';sel=null;msg('fenMsg','');if(game&&!state.tEdited){autoTitles();syncFields()}render()};
   $('tabPos').onclick=function(){state.mode='pos';if(!state.tEdited&&state.demo){state.title=t('myPos');state.sub='';syncFields()}render()};
   $('loadPgn').onclick=function(){var d=state.demo;state.demo='';if(!loadPgn($('pgn').value))state.demo=d;$('famous').value=state.demo||''};
   $('famous').onchange=function(e){if(!e.target.value){e.target.value=state.demo||'';return}state.demo=e.target.value;loadPgn(demoPgn(state.demo))};
