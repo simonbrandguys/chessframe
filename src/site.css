@@ -187,7 +187,7 @@ footer{background:var(--ink);color:#AEB6BD;border:0;padding:56px 0 48px;margin-t
   .stage:not(.zoomed) .scene[data-view="wall"]{max-width:min(560px,calc((100vh - 230px)*.84))}
 }
 /* På mobil ligger menylänkarna bara i sidfoten, så att byggaren kommer direkt. */
-@media(max-width:700px){.top nav a:not(.btn):not(.langlink){display:none}.top{padding-top:14px;padding-bottom:10px}.studio h1{font-size:36px}}
+@media(max-width:700px){.top{padding-top:14px;padding-bottom:10px}.studio h1{font-size:36px}}
 
 /* ---------- Steg 1 som en tydlig knapprad, kassan, övergångar ---------- */
 .fold summary{align-items:center;justify-content:space-between;flex-wrap:nowrap;gap:16px;margin:-26px;padding:26px;border-radius:var(--r);transition:background .2s}
@@ -221,3 +221,15 @@ dialog p{margin-bottom:0}
 .credits summary{cursor:pointer;color:#AEB6BD;display:inline-block}
 .credits summary:hover{color:#fff}
 .credits p{margin-top:10px;max-width:90ch}
+
+/* Språkväljaren i sidhuvudet */
+.langsel{position:relative;font-size:14px}
+.langsel summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:7px;border:1px solid rgba(23,33,43,.2);border-radius:999px;padding:7px 14px;font-weight:600}
+.langsel summary::-webkit-details-marker{display:none}
+.langsel summary::after{content:"";width:6px;height:6px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-2px) rotate(45deg);margin-left:2px}
+.langsel summary:hover{background:var(--paper)}
+.langsel>div{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:160px;background:var(--paper);border-radius:14px;box-shadow:var(--sh2);padding:6px;display:flex;flex-direction:column}
+.top nav .langsel a{padding:9px 12px;border-radius:9px;text-decoration:none}
+.top nav .langsel a:hover{background:var(--wall);text-decoration:none}
+.top nav .langsel a[aria-current]{font-weight:700}
+@media(max-width:700px){.langsel>div{right:auto;left:0}.top nav{gap:12px}}

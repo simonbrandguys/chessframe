@@ -117,7 +117,13 @@ function header(p, lang) {
   <a class="logo" href="${b}${lang}/"><i></i>Chessframe</a>
   <nav aria-label="${UI[lang].menu}">
     ${links}
-    <a class="langlink" href="${b}${urlPath(p, other)}" hreflang="${other}" lang="${other}">${other === 'en' ? 'English' : 'Svenska'}</a>
+    <details class="langsel">
+      <summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.400 5.800 12 3z"/></svg>${UI[lang].language}: ${lang === 'sv' ? 'Svenska' : 'English'}</summary>
+      <div>
+        <a href="${b}${urlPath(p, 'sv')}" hreflang="sv" lang="sv"${lang === 'sv' ? ' aria-current="true"' : ''}>Svenska</a>
+        <a href="${b}${urlPath(p, 'en')}" hreflang="en" lang="en"${lang === 'en' ? ' aria-current="true"' : ''}>English</a>
+      </div>
+    </details>
     <a class="btn" href="${b}${lang}/#bygg">${UI[lang].build}</a>
   </nav>
 </header>`;

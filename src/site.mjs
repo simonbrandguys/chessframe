@@ -15,7 +15,7 @@ export const NAV = [];
 
 export const UI = {
   sv: {
-    menu: 'Meny', build: 'Bygg din tavla', from: 'från 695 kr',
+    menu: 'Meny', language: 'Språk', build: 'Bygg din tavla', from: 'från 695 kr',
     oneLiner: 'Chessframe gör inramade tavlor av schackpartier: klistra in PGN eller FEN, välj ögonblick och få tavlan hemskickad.',
     fMake: 'Gör en tavla', fGift: 'Presenter', fLearn: 'Partier och verktyg', fAbout: 'Om Chessframe',
     credits: 'Pjäsdesigner ur Lichess öppna samling:', creditsSum: 'Pjäsdesigner och licenser',
@@ -33,7 +33,7 @@ export const UI = {
     tStart: 'Utgångsställningen', tMoveOf: 'drag {a} av {b}', tFen: 'Ställning från FEN', tExport: 'Bilden kunde inte skapas i den här webbläsaren. Prova SVG i stället.',
   },
   en: {
-    menu: 'Menu', build: 'Build your frame', from: 'from 695 SEK',
+    menu: 'Menu', language: 'Language', build: 'Build your frame', from: 'from 695 SEK',
     oneLiner: 'Chessframe makes framed prints of chess games: paste a PGN or FEN, pick the moment and get the frame delivered.',
     fMake: 'Make a frame', fGift: 'Gifts', fLearn: 'Games and tools', fAbout: 'About Chessframe',
     credits: 'Piece designs from the open Lichess collection:', creditsSum: 'Piece designs and licences',
