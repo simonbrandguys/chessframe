@@ -5,17 +5,20 @@ export const SITE = {
   // SITE_URL kan sättas i miljön, till exempel av förhandsversionen på GitHub Pages.
   url: (process.env.SITE_URL || 'https://chessframe.example').replace(/\/$/, ''),
   email: 'hello@chessframe.example',
+  // Hit skickas namn, e-post och design från kassan som JSON (t.ex. en formulärtjänst eller egen server).
+  // Tom sträng = testläge: kassan går att klicka igenom men inget skickas.
+  leadEndpoint: process.env.LEAD_ENDPOINT || '',
 };
 
-// Sidor i huvudmenyn (id från src/pages.mjs och src/guides.mjs).
-export const NAV = ['games', 'gifts', 'tool-pgn', 'guides'];
+// Sidor i huvudmenyn (id från src/pages.mjs och src/guides.mjs). Tom: alla länkar ligger i sidfoten.
+export const NAV = [];
 
 export const UI = {
   sv: {
     menu: 'Meny', build: 'Bygg din tavla', from: 'från 695 kr',
     oneLiner: 'Chessframe gör inramade tavlor av schackpartier: klistra in PGN eller FEN, välj ögonblick och få tavlan hemskickad.',
     fMake: 'Gör en tavla', fGift: 'Presenter', fLearn: 'Partier och verktyg', fAbout: 'Om Chessframe',
-    credits: 'Pjäsdesigner ur Lichess öppna samling:',
+    credits: 'Pjäsdesigner ur Lichess öppna samling:', creditsSum: 'Pjäsdesigner och licenser',
     wallFig: 'Framifrån: Operapartiets slutställning i lönn och valnöt.', wallFigSide: 'Från sidan: pjäserna ligger utanpå brädet.', wallFigWall: 'På väggen: 55 × 55 cm ovanför en 140 cm bred skänk. Rummet är en 3D-rendering.',
     roomFig: 'Kasparov mot Topalov 1999 i 50 × 70 cm och svart ekram. Rummet är en 3D-rendering.',
     faq: 'Vanliga frågor', explore: 'Mer på Chessframe',
@@ -33,7 +36,7 @@ export const UI = {
     menu: 'Menu', build: 'Build your frame', from: 'from 695 SEK',
     oneLiner: 'Chessframe makes framed prints of chess games: paste a PGN or FEN, pick the moment and get the frame delivered.',
     fMake: 'Make a frame', fGift: 'Gifts', fLearn: 'Games and tools', fAbout: 'About Chessframe',
-    credits: 'Piece designs from the open Lichess collection:',
+    credits: 'Piece designs from the open Lichess collection:', creditsSum: 'Piece designs and licences',
     wallFig: 'Front: the final position of the Opera Game in maple and walnut.', wallFigSide: 'From the side: the pieces sit on top of the board.', wallFigWall: 'On the wall: 55 × 55 cm above a 140 cm wide sideboard. The room is a 3D rendering.',
     roomFig: 'Kasparov against Topalov 1999 at 50 × 70 cm in a black oak frame. The room is a 3D rendering.',
     faq: 'Common questions', explore: 'More on Chessframe',

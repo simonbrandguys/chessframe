@@ -89,7 +89,7 @@ function head(p, lang, title, desc, jsonld) {
     `\n<link rel="alternate" hreflang="x-default" href="${abs(p, 'en')}">`;
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!DOCTYPE html>
-<html lang="${lang}" data-base="${base(p, lang)}">
+<html lang="${lang}" data-base="${base(p, lang)}"${SITE.leadEndpoint ? ` data-lead="${esc(SITE.leadEndpoint)}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -132,7 +132,7 @@ function footer(p, lang) {
     ${col(u.fLearn, ['games', 'guides', 'tool-pgn', 'tool-fen'])}
     ${col(u.fAbout, ['about', 'compare'])}
   </div>
-  <p>${u.credits} Colin M.L. Burnett (Classic, GPLv2+), Armando Hernandez Marroquin (Merida, GPLv2+), Alexis Luengas (Chessnut, Apache 2.0), pirouetti (Pirouetti, AGPLv3+), Maurizio Monge (Celtic, Fantasy, Spatial, MIT), James Faure (Firi, CC BY 4.0), Maxime Chupin (MPChess, GPLv3+), RhosGFX (Rhos, CC0), neverRare (Kiwen, CC BY 4.0), flugsio (Shapes, CC BY-SA 4.0), usolando (Letter, AGPLv3+), therealqtpi (Pixel, AGPLv3+).</p>
+  <details class="credits"><summary>${u.creditsSum}</summary><p>${u.credits} Colin M.L. Burnett (Classic, GPLv2+), Armando Hernandez Marroquin (Merida, GPLv2+), Alexis Luengas (Chessnut, Apache 2.0), pirouetti (Pirouetti, AGPLv3+), Maurizio Monge (Celtic, Fantasy, Spatial, MIT), James Faure (Firi, CC BY 4.0), Maxime Chupin (MPChess, GPLv3+), RhosGFX (Rhos, CC0), neverRare (Kiwen, CC BY 4.0), flugsio (Shapes, CC BY-SA 4.0), usolando (Letter, AGPLv3+), therealqtpi (Pixel, AGPLv3+).</p></details>
 </div></footer>`;
 }
 function breadcrumbLd(p, lang) {

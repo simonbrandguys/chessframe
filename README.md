@@ -62,8 +62,14 @@ Det här är platshållare eller antaganden och måste ses över innan sajten
 läggs upp publikt:
 
 - [ ] **Domän och kontaktadress** i `src/site.mjs` (`chessframe.example`).
-- [ ] **Kassan är inte inkopplad.** Beställningsknappen visar bara en
-      sammanfattning.
+- [ ] **Kassan samlar intresse, inte betalningar.** Den visar en
+      sammanfattning, frågar efter namn och e-post och säger sedan att
+      beställningar öppnar snart. Namn, e-post och design skickas som JSON
+      till `leadEndpoint` i `src/site.mjs` (eller miljövariabeln
+      `LEAD_ENDPOINT`). Så länge den är tom körs kassan i testläge och inget
+      skickas någonstans.
+- [ ] **Personuppgifter:** när `leadEndpoint` är satt samlar sajten in namn
+      och e-post. Då behövs en integritetspolicy och en tydlig avsändare.
 - [ ] **Priser, material, leveranstid och offertvillkor** är exempel. De står
       i `src/site.mjs` (`from`), `public/assets/builder.js` (`SIZES`,
       `FRAMES`), `public/assets/i18n.js` och i texterna i `src/`.

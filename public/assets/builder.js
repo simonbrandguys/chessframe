@@ -67,6 +67,22 @@ function scene(){
   [['vFront','front'],['vSide','side'],['vWall','wall']].forEach(function(p){$(p[0]).setAttribute('aria-pressed',p[1]===v)});
   fit();
 }
+/* Byter bild i förhandsvisningen. När utformningen ändras tonas den gamla bilden ut över den nya;
+   byter man produkt, storlek eller vy tonas hela scenen in. Att bläddra drag eller flytta pjäser går direkt. */
+var lookKey='',shapeKey='';
+function paint(svg){
+  var g=$('print'),old=g.firstElementChild;
+  var look=[state.theme,state.pset,state.wood,state.flip,state.coords,!!urls[state.pset]].join('|'),shape=[state.product,state.size,state.bsize,state.view].join('|');
+  var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!calm&&shapeKey&&shape!==shapeKey){var sc=$('scene');sc.classList.remove('fadein');void sc.offsetWidth;sc.classList.add('fadein')}
+  if(!calm&&old&&lookKey&&look!==lookKey&&shape===shapeKey){
+    var ghost=document.createElement('div');ghost.className='ghostfade';ghost.appendChild(old);
+    g.innerHTML=svg;g.appendChild(ghost);
+    requestAnimationFrame(function(){requestAnimationFrame(function(){ghost.style.opacity='0'})});
+    setTimeout(function(){ghost.remove()},520);
+  }else g.innerHTML=svg;
+  lookKey=look;shapeKey=shape;
+}
 function price(){return state.product==='board'?BSIZES[state.bsize].p+(state.fullSet?FULLSET:0):SIZES[state.size].p+FRAMES[state.frame].p}
 function kr(n){return state.lang==='sv'?n.toLocaleString('sv-SE')+' kr':n.toLocaleString('en-GB')+' SEK'}
 function fname(){return t('frames')[state.frame].toLowerCase()}
@@ -77,7 +93,7 @@ function renderEditor(){
     return'<button type="button" data-c="'+c+'" aria-pressed="'+(!!sel&&sel.from<0&&sel.code===c)+'" aria-label="'+t(p[1]==='w'?'white':'black')+' '+pn[k]+'">'+(u[c]?'<img alt="" src="'+u[c]+'">':'')+'</button>'}).join('')});
 }
 function render(){
-  $('print').innerHTML=printSvg();
+  paint(printSvg());
   $('frame').dataset.f=state.frame;$('eloRow').hidden=!state.elo;
   var bd=state.product==='board';
   $('cap').textContent=bd?t('capB',{s:BSIZES[state.bsize].n,w:t('woods')[state.wood].toLowerCase()}):t('cap',{s:SIZES[state.size].n,f:fname()});
@@ -88,7 +104,7 @@ function render(){
   if(bd)$('eloRow').hidden=true;$('boardNote').hidden=!bd;
   ['title','sub'].forEach(function(i){$(i).parentNode.hidden=bd});
   $('oFull').parentNode.hidden=!bd;$('oFull').checked=state.fullSet;$('oFullP').textContent='+ '+kr(FULLSET);
-  $('gameSum').textContent=(state.title||t('yours'))+((state.mode==='pgn'&&game&&state.ply>0)?', '+label(state.ply-1):'');$('capPrice').textContent=kr(price());
+  $('capPrice').textContent=kr(price());
   var pg=state.mode==='pgn';
   $('pgnPane').hidden=!pg;$('posPane').hidden=pg;$('momentCard').hidden=!pg||!game;
   $('tabPgn').setAttribute('aria-selected',pg);$('tabPos').setAttribute('aria-selected',!pg);
@@ -228,9 +244,36 @@ function start(saved){
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&spacer)zoom(false)});
   [['vFront','front'],['vSide','side'],['vWall','wall']].forEach(function(p){$(p[0]).onclick=function(){state.view=p[1];render()}});
   window.addEventListener('resize',fit);
-  $('order').onclick=function(){$('dlgBody').textContent=state.product==='board'?t('dlgBodyB',{t:state.title||t('yours'),s:BSIZES[state.bsize].n,w:t('woods')[state.wood].toLowerCase(),p:kr(price())}):t('dlgBody',{t:state.title||t('yours'),s:SIZES[state.size].n,f:fname(),p:kr(price())});
-    var d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','')};
-  $('dlgClose').onclick=function(){$('dlg').close()};
+  /* Kassan, steg ett: sammanfattning, namn och e-post. Uppgifterna och designen skickas till adressen i
+     data-lead på <html> (sätts i src/site.mjs). Saknas den körs flödet i testläge utan att något skickas. */
+  var LEAD=document.documentElement.getAttribute('data-lead')||'';
+  function coMsg(s){$('coMsg').textContent=s;$('coMsg').className='msg'+(s?' err':'')}
+  $('order').onclick=function(){
+    $('coThumb').innerHTML='<div class="frame" data-f="'+state.frame+'" data-p="'+state.product+'"><div class="glass">'+printSvg()+'</div></div>';
+    $('coSum').innerHTML=$('sum').innerHTML;$('coStep1').hidden=false;$('coStep2').hidden=true;coMsg('');
+    var d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
+  };
+  function coDone(name){
+    $('coDoneT').textContent=t('coDoneT',{n:name.split(' ')[0]});$('coTest').hidden=!!LEAD;
+    $('coStep1').hidden=true;$('coStep2').hidden=false;$('coDoneT').focus();
+  }
+  $('coForm').onsubmit=function(e){
+    e.preventDefault();
+    var name=$('coName').value.trim(),email=$('coEmail').value.trim(),bd=state.product==='board';
+    if(!name){coMsg(t('coErrName'));$('coName').focus();return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){coMsg(t('coErrEmail'));$('coEmail').focus();return}
+    coMsg('');
+    if(!LEAD){coDone(name);return}
+    var lead={name:name,email:email,lang:LANG,product:state.product,size:bd?BSIZES[state.bsize].n:SIZES[state.size].n,frame:bd?'':state.frame,wood:bd?state.wood:'',
+      board:bd?'':state.theme,pieces:state.pset,fullSet:bd&&state.fullSet,price:price(),title:state.title,subtitle:state.sub,
+      position:CF.arrToFen(current().arr),move:(state.mode==='pgn'&&game&&state.ply>0)?label(state.ply-1):'',pgn:state.mode==='pgn'?state.pgn:''};
+    $('coGo').disabled=true;$('coGo').textContent=t('coSending');
+    fetch(LEAD,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(lead)})
+      .then(function(r){if(!r.ok)throw new Error('lead');coDone(name)})
+      .catch(function(){coMsg(t('coErrSend'))})
+      .then(function(){$('coGo').disabled=false;$('coGo').textContent=t('coGo')});
+  };
+  $('dlgClose').onclick=$('coClose').onclick=function(){$('dlg').close()};
 }
 /* Start: återställ senaste utkastet, och ta emot en ställning från en länk (?fen=) eller från gratisverktyget. */
 var saved=null,handoff=null;

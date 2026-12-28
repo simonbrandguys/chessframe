@@ -20,7 +20,7 @@
 
     <div class="panel">
       <details class="card fold" id="gameCard">
-        <summary><h3><b>1</b> <span data-t="c1">Parti eller position</span></h3><span class="foldsum" id="gameSum"></span><span class="foldbtn" data-t="change">Byt</span></summary>
+        <summary><span class="foldhead"><h3><b>1</b> <span data-t="c1">Parti eller position</span></h3><span class="foldhint" data-t="foldHint"></span></span><span class="foldbtn" data-t="change">Anpassa</span></summary>
         <div class="foldbody">
         <div class="tabs" role="tablist">
           <button type="button" role="tab" id="tabPgn" aria-selected="true" data-t="tabPgn">Läs in parti</button>
@@ -104,11 +104,31 @@
   </div>
 </section>
 
-<dialog id="dlg" aria-labelledby="dlgT">
-  <h3 id="dlgT" data-t="dlgT">Din tavla är klar för kassan</h3>
-  <p id="dlgBody"></p>
-  <p class="hint" data-t="dlgNote">Det här är en prototyp. Kassan är inte inkopplad än, så ingen beställning skickas och inget dras.</p>
-  <button type="button" class="btn" id="dlgClose" data-t="dlgClose">Tillbaka till tavlan</button>
+<dialog id="dlg" aria-labelledby="coT">
+  <form id="coForm" novalidate>
+    <div id="coStep1">
+      <h3 id="coT" data-t="coT">Din beställning</h3>
+      <div class="cogrid">
+        <div class="cothumb" id="coThumb"></div>
+        <dl class="sum" id="coSum"></dl>
+      </div>
+      <label class="f" for="coName"><span data-t="coName" style="font-weight:600;color:inherit">Namn</span><input type="text" id="coName" autocomplete="name" required></label>
+      <label class="f" for="coEmail"><span data-t="coEmail" style="font-weight:600;color:inherit">E-postadress</span><input type="email" id="coEmail" autocomplete="email" inputmode="email" required></label>
+      <p class="msg" id="coMsg" aria-live="polite"></p>
+      <div class="row">
+        <button type="submit" class="btn" id="coGo" data-t="coGo">Fortsätt</button>
+        <button type="button" class="sm" id="dlgClose" data-t="coBack">Tillbaka till tavlan</button>
+      </div>
+      <p class="hint" data-t="coPrivacy"></p>
+    </div>
+    <div id="coStep2" hidden>
+      <h3 id="coDoneT" tabindex="-1"></h3>
+      <p data-t="coDone1"></p>
+      <p data-t="coDone2"></p>
+      <p class="hint" id="coTest" data-t="coTest" hidden></p>
+      <button type="button" class="btn" id="coClose" data-t="coDoneBtn">Tillbaka till tavlan</button>
+    </div>
+  </form>
 </dialog>
 
 <section class="wrap showcase" id="material">
