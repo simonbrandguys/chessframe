@@ -7,6 +7,8 @@ import { SITE, NAV, UI } from './src/site.mjs';
 import { PAGES } from './src/pages.mjs';
 import { GUIDES } from './src/guides.mjs';
 import { GAME_TEXT } from './src/games-text.mjs';
+import { SHOP } from './src/shop.mjs';
+import { buildPrintPieces } from './tools/print-pieces.mjs';
 
 const require = createRequire(import.meta.url);
 const CF = require('./public/assets/board.js');
@@ -22,10 +24,15 @@ const langsOf = (p) => (p.type === 'home' ? LANGS : FULL);
 const has = (p, lang) => langsOf(p).includes(lang);
 const OUT = 'dist';
 const esc = CF.esc;
+// Sortiment och priser skrivs ut som skript till byggaren innan versionsmärket räknas.
+const SHOP_JS = '/* Genereras från src/shop.mjs av build.mjs. */\nvar CF_SHOP=' + JSON.stringify(SHOP) + ';\n';
+fs.writeFileSync('public/assets/shop.js', SHOP_JS);
 // V ändras när stilmallar eller skript ändras och läggs på adresserna, så att ingen sitter kvar med en gammal version i webbläsarens cache.
 const V = createHash('sha1').update(['src/fonts.css', 'src/base.css', 'src/site.css', ...fs.readdirSync('public/assets').filter((f) => /\.(js|webp|jpg)$/.test(f)).map((f) => 'public/assets/' + f)].map((f) => createHash('sha1').update(fs.readFileSync(f)).digest('hex')).join('')).digest('hex').slice(0, 8);
 // NOINDEX=1 döljer hela sajten för sökmotorer. Används av förhandsversionen.
 const NOINDEX = process.env.NOINDEX === '1';
+// CHECKOUT=1 slår på den riktiga kassan (kräver serverdelen, se README). Annars samlar beställknappen in namn och e-post.
+const CHECKOUT = process.env.CHECKOUT === '1';
 
 /* ---------- sidregister ---------- */
 const gamePages = GAMES.map((g) => ({
@@ -99,12 +106,12 @@ function head(p, lang, title, desc, jsonld) {
     `\n<link rel="alternate" hreflang="x-default" href="${abs(p, 'en')}">`;
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!DOCTYPE html>
-<html lang="${HTML_LANG[lang] || lang}" data-lang="${lang}" data-base="${base(p, lang)}"${SITE.leadEndpoint ? ` data-lead="${esc(SITE.leadEndpoint)}"` : ''}>
+<html lang="${HTML_LANG[lang] || lang}" data-lang="${lang}" data-base="${base(p, lang)}"${SITE.leadEndpoint ? ` data-lead="${esc(SITE.leadEndpoint)}"` : ''}${CHECKOUT ? ' data-checkout="1"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">${NOINDEX ? '\n<meta name="robots" content="noindex, nofollow">' : ''}
+<meta name="description" content="${esc(desc)}">${NOINDEX || p.hidden ? '\n<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${abs(p, lang)}">
 ${alts}
 <meta property="og:type" content="website">
@@ -244,13 +251,14 @@ function renderHome(p, lang) {
   home = home.replace('<!--ROOMFIG-->', `<figure class="roomfig">${roomPrint(kas, lang, GAME_TEXT.kasparov.ply, 50, 70)}<figcaption>${UI[lang].roomFig}</figcaption></figure>`);
   home += explore; // allt som inte är byggaren ligger efter den
   const faq = [1, 2, 3, 4].map((i) => [t['q' + i], t['a' + i]]);
-  const scripts = ['chess.js', 'board.js', 'i18n.js', 'i18n-more.js', 'games.js', 'builder.js', 'reveal.js'].map((s) => `<script src="${b}assets/${s}?v=${V}"></script>`).join('\n');
+  const scripts = ['chess.js', 'board.js', 'i18n.js', 'i18n-more.js', 'games.js', 'shop.js', 'builder.js', 'reveal.js'].map((s) => `<script src="${b}assets/${s}?v=${V}"></script>`).join('\n');
   return head(p, lang, p.title[lang], p.desc[lang], [orgLd(), faqLd(faq, lang)]) + `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n<main>${home}</main>\n${footer(p, lang)}\n${scripts}\n</body></html>`;
 }
 
 /* ---------- bygg ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('public', OUT, { recursive: true });
+buildPrintPieces('public/assets/pieces', path.join(OUT, 'assets/print')); // pjäserna i den form tryckfilen behöver
 fs.writeFileSync(path.join(OUT, 'assets/games.js'), '/* Genereras från src/games.json av build.mjs. */\nvar CF_GAMES=' + JSON.stringify(GAMES) + ';\n');
 fs.writeFileSync('public/assets/games.js', '/* Genereras från src/games.json av build.mjs. */\nvar CF_GAMES=' + JSON.stringify(GAMES) + ';\n');
 fs.writeFileSync(path.join(OUT, 'assets/site.css'), (fs.readFileSync('src/fonts.css', 'utf8') + fs.readFileSync('src/base.css', 'utf8') + fs.readFileSync('src/site.css', 'utf8')).replace('url(room.jpg)', `url(room.jpg?v=${V})`));
@@ -266,7 +274,7 @@ for (const p of ALL) for (const lang of langsOf(p)) {
 // Rot: engelska är förvalt. Övriga språk väljs med jordgloben i sidhuvudet.
 fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chessframe</title><meta name="robots" content="noindex"><link rel="alternate" hreflang="sv" href="${SITE.url}/sv/"><link rel="alternate" hreflang="en" href="${SITE.url}/en/"><meta http-equiv="refresh" content="0;url=en/"><script>location.replace('en/')</script></head><body><p><a href="sv/">Chessframe på svenska</a> · <a href="en/">Chessframe in English</a></p></body></html>`);
 fs.writeFileSync(path.join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Chessframe</title><meta name="robots" content="noindex"></head><body style="font-family:sans-serif;padding:40px"><h1>Sidan finns inte / Page not found</h1><p><a href="${SITE.url}/sv/">Chessframe på svenska</a> · <a href="${SITE.url}/en/">Chessframe in English</a></p></body></html>`);
-const sm = ALL.flatMap((p) => langsOf(p).map((l) => `<url><loc>${abs(p, l)}</loc>${langsOf(p).map((a) => `<xhtml:link rel="alternate" hreflang="${HTML_LANG[a] || a}" href="${abs(p, a)}"/>`).join('')}</url>`)).join('\n');
+const sm = ALL.filter((p) => !p.hidden).flatMap((p) => langsOf(p).map((l) => `<url><loc>${abs(p, l)}</loc>${langsOf(p).map((a) => `<xhtml:link rel="alternate" hreflang="${HTML_LANG[a] || a}" href="${abs(p, a)}"/>`).join('')}</url>`)).join('\n');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 console.log(`Byggde ${n} sidor till ${OUT}/`);

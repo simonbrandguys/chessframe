@@ -6,8 +6,8 @@ var CF=window.CF,T=window.CF_T,GAMES=window.CF_GAMES;
 var LANG=document.documentElement.getAttribute('data-lang')||(document.documentElement.lang==='en'?'en':'sv');if(!T[LANG])LANG='en';
 var BASE=document.documentElement.getAttribute('data-base')||'';
 var OPERA_END='1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5';
-var SIZES={s:{n:'30 × 40 cm',h:400,p:695},m:{n:'50 × 70 cm',h:420,p:995},l:{n:'70 × 100 cm',h:428,p:1495}};
-var FRAMES={svart:{c:'#1b1b1b',p:0},ek:{c:'#C6A476',p:0},valnot:{c:'#4E3221',p:150},vit:{c:'#F4F4F0',p:0},massing:{c:'#B8964E',p:250}};
+/* Storlekar, ramar och priser kommer från src/shop.mjs (via shop.js), samma lista som kassan på servern räknar med. */
+var SIZES={},FRAMES=window.CF_SHOP.frames;Object.keys(window.CF_SHOP.sizes).forEach(function(k){var z=window.CF_SHOP.sizes[k];SIZES[k]={n:z.n,p:z.p,h:300*z.h/z.w}});
 var FULLSET=595;
 var BSIZES={b40:{n:'40 × 40 cm',p:2495},b55:{n:'55 × 55 cm',p:3495}},WOODS=CF.WOODS;
 var START=CF.START,THEMES=CF.THEMES,PSETS=CF.PSETS,fenToArr=CF.fenToArr;
@@ -249,10 +249,25 @@ function start(saved){
      data-lead på <html> (sätts i src/site.mjs). Saknas den körs flödet i testläge utan att något skickas. */
   var LEAD=document.documentElement.getAttribute('data-lead')||'';
   function coMsg(s){$('coMsg').textContent=s;$('coMsg').className='msg'+(s?' err':'')}
-  $('order').onclick=function(){
+  /* Riktig kassa (data-checkout på <html>): designen skickas till servern, som räknar priset och öppnar Stripes kassa.
+     Går det inte att nå kassan faller vi tillbaka på intresseanmälan nedan. Brädet säljs inte än och går alltid dit. */
+  var CHECKOUT=document.documentElement.getAttribute('data-checkout')==='1';
+  function printSpec(){
+    var c=current(),el=[state.eloW,state.eloB].map(function(v){return String(v||'').trim()}).filter(Boolean);
+    return{size:state.size,frame:state.frame,theme:state.theme,pset:state.pset,flip:state.flip,coords:state.coords,lang:LANG,fen:CF.arrToFen(c.arr),hl:c.hl||null,
+      title:state.title,sub:state.sub,elo:state.elo&&el.length?el.join(' – '):'',moves:(state.mode==='pgn'&&game&&state.moves&&state.ply>0)?movesText(state.ply):''};
+  }
+  function leadDialog(){
     $('coThumb').innerHTML='<div class="frame" data-f="'+state.frame+'" data-p="'+state.product+'"><div class="glass">'+printSvg()+'</div></div>';
     $('coSum').innerHTML=$('sum').innerHTML;var bd=state.product==='board';$('coT').textContent=t(bd?'coTB':'coT');$('coGo').textContent=t(bd?'coGoB':'coGo');$('coStep1').hidden=false;$('coStep2').hidden=true;coMsg('');
     var d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','');
+  }
+  $('order').onclick=function(){
+    if(!CHECKOUT||state.product==='board'){leadDialog();return}
+    var b=$('order');b.disabled=true;b.textContent=t('coOpening');
+    fetch(BASE+'api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({spec:printSpec()})})
+      .then(function(r){return r.json().then(function(j){if(!r.ok||!j.url)throw new Error(j.error||'checkout');location.href=j.url})})
+      .catch(function(){b.disabled=false;b.textContent=t('order');leadDialog()});
   };
   function coDone(name){
     var bd=state.product==='board';$('coDoneT').textContent=t(bd?'coDoneTB':'coDoneT',{n:name.split(' ')[0]});$('coDone1').textContent=t(bd?'coDoneB1':'coDone1');$('coDone2').textContent=t(bd?'coDoneB2':'coDone2');$('coTest').hidden=!!LEAD;

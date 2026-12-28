@@ -575,6 +575,29 @@ export const PAGES = [
 {{cta|See your game as a diagram|Build your frame}}`),
   },
   {
+    id: 'thanks', type: 'article', hidden: true, path: P('tack', 'thank-you'),
+    nav: P('Tack', 'Thank you'), h1: P('Tack för din beställning', 'Thank you for your order'),
+    title: P('Tack för din beställning', 'Thank you for your order'),
+    desc: P('Din beställning är betald och på väg till tryck.', 'Your order is paid and on its way to print.'),
+    lead: P('Betalningen är klar och din tavla går nu till tryck.', 'Your payment went through and your frame is now going to print.'),
+    body: P(`
+<h2>Vad som händer nu</h2>
+<ul>
+  <li><b>Kvitto.</b> Du får ett kvitto till e-postadressen du angav i kassan.</li>
+  <li><b>Tryck och inramning.</b> Tavlan trycks efter beställning och ramas in innan den skickas.</li>
+  <li><b>Leverans.</b> Paketet skickas till adressen du angav. Hör av dig om något i adressen blev fel.</li>
+</ul>
+<p>Frågor om beställningen: skriv till <b>{{email}}</b> och ange e-postadressen du betalade med.</p>`,
+    `
+<h2>What happens now</h2>
+<ul>
+  <li><b>Receipt.</b> You will get a receipt at the email address you gave at checkout.</li>
+  <li><b>Printing and framing.</b> Your frame is printed to order and framed before it ships.</li>
+  <li><b>Delivery.</b> The parcel goes to the address you gave. Contact us if anything in the address is wrong.</li>
+</ul>
+<p>Questions about your order: write to <b>{{email}}</b> and include the email address you paid with.</p>`),
+  },
+  {
     id: 'about', type: 'article', path: P('om', 'about'),
     nav: P('Om Chessframe', 'About Chessframe'),
     h1: P('Om Chessframe', 'About Chessframe'),

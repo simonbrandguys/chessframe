@@ -68,6 +68,39 @@ en ruta som leder till byggaren. Byggaren tar emot `?game=<id>&ply=<n>` och
 2. Lägg till text och `ply` under samma id i `src/games-text.mjs`.
 3. Kör `node build.mjs`. Bygget avbryts om något drag är ogiltigt.
 
+## Beställningar: Stripe, Gelato och Cloudflare
+
+Den tryckta tavlan går att sälja helt utan handpåläggning. Träbrädet säljs inte än och visas som "Snart i lager".
+
+Så går en beställning till:
+
+1. Kunden trycker på Beställ. Webbläsaren skickar designen till `/api/checkout`.
+2. Servern kontrollerar designen, räknar priset ur `src/shop.mjs` och öppnar Stripes kassa. Designen följer med betalningen som metadata, så inget lagras hos oss.
+3. När betalningen är klar anropar Stripe `/api/stripe-webhook`. Servern lägger en order hos Gelato med en signerad länk till tryckfilen.
+4. Gelato hämtar tryckfilen från `/api/print/<betalning>.pdf`. Den görs på begäran: en vektor-PDF i tryckets mått plus 4 mm utfall, med typsnitten inbäddade.
+5. Gelato trycker, ramar in och skickar. Kunden landar på tacksidan.
+
+Koden ligger i `server/` (logiken) och `functions/api/` (tunna omslag för Cloudflare Pages). `node build.mjs && node test/e2e.mjs` kör hela kedjan lokalt mot låtsasversioner av Stripe och Gelato.
+
+### Sätta upp det
+
+1. **Cloudflare Pages.** Skapa ett projekt från det här repot. Byggkommando `npm ci && node build.mjs`, utmapp `dist`. Tryckfilen kräver mer processortid än gratisplanen ger (cirka 250 ms mot tillåtna 10 ms), så projektet behöver Workers Paid.
+2. **Gelato.** Skapa konto och API-nyckel. Kör `GELATO_API_KEY=... node tools/gelato-catalog.mjs` för att lista inramade posters i våra storlekar, och fyll i `GELATO_SKUS`. Ramar som saknar produkt hos Gelato går inte att beställa; ta bort dem ur `src/shop.mjs` eller byt till en ram som finns.
+3. **Stripe.** Skapa konto. Lägg till en webhook mot `https://<domän>/api/stripe-webhook` för händelserna `checkout.session.completed` och `checkout.session.async_payment_succeeded`.
+4. **Hemligheter** i Cloudflare (Settings, Variables and Secrets): `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `GELATO_API_KEY`, `PRINT_SECRET` (en lång slumpad sträng), `SITE_URL`, `GELATO_SKUS`. Se `.dev.vars.example`.
+5. **Slå på kassan:** sätt byggvariabeln `CHECKOUT=1`. Utan den, eller om kassan inte svarar, samlar knappen in namn och e-post som förut.
+6. **Testa.** Använd Stripes testnycklar först. Gelato-ordrar skapas som utkast tills `GELATO_ORDER_TYPE=order` är satt, så inget trycks av misstag. Beställ ett riktigt provtryck innan du öppnar.
+
+`node tools/print-sample.mjs s cburnett filt prov.pdf` gör en tryckfil lokalt, till exempel för att ladda upp ett provtryck för hand.
+
+### Inte gjort än
+
+- Orderbekräftelse och spårningsmejl från oss. Stripe kan skicka kvitto; Gelatos leveransstatus är inte kopplad till något mejl.
+- Köpvillkor, integritetspolicy och uppgifter om företaget, som krävs innan försäljning.
+- Leverans utanför Sverige (`countries` i `src/shop.mjs`) och moms för andra länder.
+- Gelato rekommenderar PDF/X-4. Filen är en vanlig PDF i sRGB; provtrycket visar om det räcker.
+- Pjäsdesignen "shapes" har en liten skugga i förhandsvisningen som inte kommer med i trycket.
+
 ## Före lansering
 
 Det här är platshållare eller antaganden och måste ses över innan sajten

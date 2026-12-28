@@ -6,5 +6,12 @@
   "scripts": {
     "build": "node build.mjs",
     "serve": "node build.mjs && npx --yes serve dist"
+  },
+  "dependencies": {
+    "pdfkit": "^0.17.2",
+    "svg-to-pdfkit": "^0.1.8"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }
