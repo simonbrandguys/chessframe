@@ -52,6 +52,8 @@ under Settings → Pages → Source: GitHub Actions.
 | `public/assets/tool.js` | Gratisverktyget PGN/FEN till bild |
 | `public/assets/i18n.js` | Byggarens texter på båda språken |
 | `public/assets/room.jpg` | Rummet i väggvyn: en 3D-rendering (Blender) rakt framifrån, där 200 cm vägg fyller bildens bredd |
+| `public/assets/pieces.webp` | Springaren och löparen vid rubriken: en 3D-rendering. Springarens profil kommer från pjäsuppsättningen Chessnut (Apache 2.0) |
+| `tools/render-pieces.py` | Skriptet som renderar pjäserna, med profilen i `tools/knight.json` |
 | `tools/render-room.py` | Skriptet som renderar rummet: `pip install bpy` och `python3 tools/render-room.py -- room.png 1.0 64` |
 | `public/assets/pieces/` | Pjäsdesigner, se `NOTICE.md` där |
 
@@ -98,5 +100,5 @@ läggs upp publikt:
 - [ ] **Namnet Chessframe** är inte kontrollerat som varumärke eller domän.
 - [ ] **Riktiga foton** av inramade tavlor saknas. Väggvyn är en 3D-rendering
       av ett rum med produkten pålagd i webbläsaren, inte ett foto.
-- [ ] **Tillvalet komplett pjäsuppsättning** (395 kr) är ett antagande, liksom
-      att brädet annars levereras med bara pjäserna i ställningen.
+- [ ] **Tillvalet schackpjäser i trä** (595 kr) är ett antagande, liksom att
+      brädet levereras med bara magnetpjäserna i ställningen.

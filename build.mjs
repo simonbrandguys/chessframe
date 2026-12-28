@@ -236,7 +236,7 @@ function renderTool(p, lang) {
 }
 function renderHome(p, lang) {
   const b = base(p, lang), t = T[lang];
-  let home = fs.readFileSync('src/home.html', 'utf8');
+  let home = fs.readFileSync('src/home.html', 'utf8').replace(/\{\{base\}\}/g, b);
   // Texterna i byggaren ligger i assets/i18n.js. Här skrivs de in i HTML:en så att sidan är läsbar utan skript.
   home = home.replace(/(<[^>]*\sdata-t="(\w+)"[^>]*>)([^<]*)/g, (m, open, key) => { if (!(key in t)) throw new Error('Saknar text ' + key); return open + esc(t[key]); });
   const explore = HOME_ONLY.includes(lang) ? '' : `<section class="wrap explore"><h2>${UI[lang].explore}</h2>${cardsHtml(['wall-board', 'moment-mate', 'games', 'gifts', 'tool-pgn', 'guides'], p, lang)}</section>\n`;

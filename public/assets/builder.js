@@ -8,7 +8,7 @@ var BASE=document.documentElement.getAttribute('data-base')||'';
 var OPERA_END='1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5';
 var SIZES={s:{n:'30 × 40 cm',h:400,p:695},m:{n:'50 × 70 cm',h:420,p:995},l:{n:'70 × 100 cm',h:428,p:1495}};
 var FRAMES={svart:{c:'#1b1b1b',p:0},ek:{c:'#C6A476',p:0},valnot:{c:'#4E3221',p:150},vit:{c:'#F4F4F0',p:0},massing:{c:'#B8964E',p:250}};
-var FULLSET=395;
+var FULLSET=595;
 var BSIZES={b40:{n:'40 × 40 cm',p:2495},b55:{n:'55 × 55 cm',p:3495}},WOODS=CF.WOODS;
 var START=CF.START,THEMES=CF.THEMES,PSETS=CF.PSETS,fenToArr=CF.fenToArr;
 var state={lang:LANG,mode:'pgn',pgn:'',demo:'opera',ply:-1,board:null,title:'',sub:'',tEdited:false,size:'m',frame:'svart',theme:'filt',pset:'cburnett',moves:true,hl:true,coords:true,flip:false,sv:null,elo:false,eloW:'',eloB:'',product:'print',wood:'lonn',bsize:'b40',view:'front',fullSet:false};

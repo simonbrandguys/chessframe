@@ -170,8 +170,8 @@ export const PAGES = [
     card: P('Ett riktigt träbräde för väggen, uppställt i din ställning.', 'A real wooden board for the wall, set up in your position.'),
     h1: P('Magnetiskt schackbräde för väggen', 'A magnetic chess board for the wall'),
     title: P('Magnetiskt schackbräde för väggen, uppställt i ditt parti | Chessframe', 'Magnetic wall chess board, set up in your game | Chessframe'),
-    desc: P('Ett klassiskt schackbräde i trä att hänga på väggen, med platta magnetpjäser uppställda i ställningen du vill minnas. Komplett pjäsuppsättning finns som tillval.',
-      'A classic wooden chess board to hang on the wall, with flat magnetic pieces set up in the position you want to remember. A complete piece set is available as an option.'),
+    desc: P('Ett klassiskt schackbräde i trä att hänga på väggen, med platta magnetpjäser uppställda i ställningen du vill minnas. Ta ner det och spela på det med vanliga pjäser.',
+      'A classic wooden chess board to hang on the wall, with flat magnetic pieces set up in the position you want to remember. Take it down and play on it with ordinary pieces.'),
     lead: P('Ett klassiskt schackbräde i trä som hänger på väggen. Pjäserna är platta och magnetiska, och brädet kommer uppställt i ställningen från ditt parti.',
       'A classic wooden chess board that hangs on the wall. The pieces are flat and magnetic, and the board arrives set up in the position from your game.'),
     body: P(`
@@ -180,7 +180,7 @@ export const PAGES = [
   <li><b>Ett vanligt schackbräde, fast på väggen.</b> Kvadratiskt, med rutor i två träslag och en lika bred träram runt om.</li>
   <li><b>Platta magnetpjäser.</b> Varje pjäs är en tunn träbricka med klassisk pjäsbild och magnet på baksidan. Den sitter kvar där du sätter den.</li>
   <li><b>Uppställt i din ställning.</b> Du väljer parti och drag i byggaren, precis som för en tryckt tavla. Vi packar brädet med en bild av ställningen så att du sätter upp pjäserna rätt på ett par minuter.</li>
-  <li><b>Komplett pjäsuppsättning som tillval.</b> Brädet kommer med pjäserna som står i din ställning. Lägg till resten av de 32 pjäserna för 395 kr, så kan du bygga om ställningen och spela på brädet som på ett vanligt schackbräde.</li>
+  <li><b>Ett vanligt bräde när du tar ner det.</b> Lyft ner brädet från väggen och lägg det på bordet, så spelar du på det med vanliga stående pjäser. En uppsättning schackpjäser i trä finns som tillval för 595 kr.</li>
 </ul>
 {{cta|Se ditt parti som träbräde|Bygg ditt bräde|product=board}}
 <h2>Storlekar och träslag</h2>
@@ -192,7 +192,7 @@ export const PAGES = [
 </tbody></table></div>
 <p>Brädet finns i lönn och valnöt, ljus och mörk ek, eller lönn och svartbetsat trä. Pjäsdesignen väljer du bland samma uppsättningar som för trycken.</p>
 <h2>Tavla eller bräde?</h2>
-<p>Den [[moment-mate|tryckta tavlan]] är ett fruset ögonblick: brädet, draglistan och spelarnas rating på ett ark, i ram. Träbrädet är en möbel. Det har inga drag tryckta, men det går att ta på och flytta pjäserna. Med en komplett pjäsuppsättning kan du spela på det, till exempel ett långsamt parti med ett drag om dagen.</p>
+<p>Den [[moment-mate|tryckta tavlan]] är ett fruset ögonblick: brädet, draglistan och spelarnas rating på ett ark, i ram. Träbrädet är en möbel. Det har inga drag tryckta, men det går att ta på och flytta pjäserna. Och när du vill spela lyfter du ner det och använder det som ett vanligt schackbräde.</p>
 <h2>Bra att veta</h2>
 <ul>
   <li>Pjäserna innehåller små magneter. Brädet ska hänga utom räckhåll för små barn.</li>
@@ -205,7 +205,7 @@ export const PAGES = [
   <li><b>An ordinary chess board, only on the wall.</b> Square, with squares in two kinds of wood and a wooden border of the same width all round.</li>
   <li><b>Flat magnetic pieces.</b> Each piece is a thin wooden disc with a classic piece figure and a magnet on the back. It stays where you put it.</li>
   <li><b>Set up in your position.</b> You pick the game and the move in the builder, just as for a print. We pack the board with a picture of the position so you can place the pieces correctly in a couple of minutes.</li>
-  <li><b>Complete piece set as an option.</b> The board comes with the pieces that stand in your position. Add the rest of the 32 pieces for 395 SEK, and you can rebuild the position and play on it like an ordinary chess board.</li>
+  <li><b>An ordinary board when you take it down.</b> Lift the board off the wall and lay it on the table, and you play on it with ordinary standing pieces. A set of wooden chess pieces is available as an option for 595 SEK.</li>
 </ul>
 {{cta|See your game as a wooden board|Build your board|product=board}}
 <h2>Sizes and woods</h2>
@@ -217,7 +217,7 @@ export const PAGES = [
 </tbody></table></div>
 <p>The board comes in maple and walnut, light and dark oak, or maple and ebonised wood. You choose the piece design from the same sets as for the prints.</p>
 <h2>Print or board?</h2>
-<p>The [[moment-mate|framed print]] is a frozen moment: the board, the move list and the players' ratings on one sheet, in a frame. The wooden board is a piece of furniture. It has no moves printed on it, but you can touch it and move the pieces. With a complete piece set you can play on it, for example a slow game at one move a day.</p>
+<p>The [[moment-mate|framed print]] is a frozen moment: the board, the move list and the players' ratings on one sheet, in a frame. The wooden board is a piece of furniture. It has no moves printed on it, but you can touch it and move the pieces. And when you want to play, you lift it down and use it as an ordinary chess board.</p>
 <h2>Good to know</h2>
 <ul>
   <li>The pieces contain small magnets. Hang the board out of reach of small children.</li>
@@ -226,12 +226,12 @@ export const PAGES = [
 </ul>`),
     faq: P([
       ['Sitter pjäserna kvar om någon stöter till brädet?', 'Ja. Magneterna håller pjäserna på plats på en hängande yta, och de flyttas bara när du lyfter dem.'],
-      ['Kan jag spela på brädet?', 'Ja, om du lägger till den kompletta pjäsuppsättningen. Då har du alla 32 pjäser och brädet fungerar för ett helt parti.'],
-      ['Kan jag byta ställning senare?', 'Ja. Pjäserna går att flytta fritt. För ställningar som behöver andra pjäser än dem i ditt parti lägger du till den kompletta uppsättningen.'],
+      ['Kan jag spela på brädet?', 'Ja. Ta ner brädet från väggen och spela på det med vanliga stående pjäser. Har du inga finns schackpjäser i trä som tillval.'],
+      ['Kan jag byta ställning senare?', 'Ja. Magnetpjäserna går att flytta fritt, så du kan sätta upp en annan ställning med de pjäser som följde med.'],
     ], [
       ['Do the pieces stay put if someone bumps the board?', 'Yes. The magnets hold the pieces in place on a hanging surface, and they only move when you lift them.'],
-      ['Can I play on the board?', 'Yes, if you add the complete piece set. Then you have all 32 pieces and the board works for a whole game.'],
-      ['Can I change the position later?', 'Yes. The pieces can be moved freely. For positions that need other pieces than those in your game, add the complete set.'],
+      ['Can I play on the board?', 'Yes. Take the board off the wall and play on it with ordinary standing pieces. If you have none, wooden chess pieces are available as an option.'],
+      ['Can I change the position later?', 'Yes. The magnetic pieces can be moved freely, so you can set up another position with the pieces that came with it.'],
     ]),
   },
 
