@@ -56,6 +56,10 @@ function framedPrint(g, lang, ply) {
   });
   return `<div class="frame"><div class="glass">${svg}</div></div>`;
 }
+// En tryckt tavla i rummet: samma uppställning som byggarens väggvy, ritad vid bygget.
+function roomPrint(g, lang, ply, w, h) {
+  return `<div class="scene" data-view="wall"><div class="room"><div class="obj" data-p="print" style="--w:${w};--h:${h}">${framedPrint(g, lang, ply)}</div></div></div>`;
+}
 function smallBoard(arr, hl) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">${CF.boardSvg(arr, 0, 0, 200, { theme: 'filt', hl, piece: usePiece })}</svg>`;
 }
@@ -164,7 +168,7 @@ function wallFigures(lang) {
   return '<div class="figrow">' +
     fig('front', '', obj('width:100%;--d:0px'), u.wallFig) +
     fig('side', '', obj('--d:20px'), u.wallFigSide) +
-    fig('wall', ' style="--s:1.75"', '<div class="floor"></div><div class="sb"><i class="f"></i><i class="t"></i><i class="r"></i></div>' + obj('--w:55;--h:55;--d:5px'), u.wallFigWall) +
+    fig('wall', '', obj('--w:55;--h:55'), u.wallFigWall) +
     '</div>';
 }
 
@@ -221,10 +225,12 @@ function renderHome(p, lang) {
   // Texterna i byggaren ligger i assets/i18n.js. Här skrivs de in i HTML:en så att sidan är läsbar utan skript.
   home = home.replace(/(<[^>]*\sdata-t="(\w+)"[^>]*>)([^<]*)/g, (m, open, key) => { if (!(key in t)) throw new Error('Saknar text ' + key); return open + esc(t[key]); });
   const explore = `<section class="wrap explore"><h2>${UI[lang].explore}</h2>${cardsHtml(['wall-board', 'moment-mate', 'games', 'gifts', 'tool-pgn', 'guides'], p, lang)}</section>\n`;
+  const kas = GAMES.find((g) => g.id === 'kasparov');
+  home = home.replace('<!--ROOMFIG-->', `<figure class="roomfig">${roomPrint(kas, lang, GAME_TEXT.kasparov.ply, 50, 70)}<figcaption>${UI[lang].roomFig}</figcaption></figure>`);
   home += explore; // allt som inte är byggaren ligger efter den
   const faq = [1, 2, 3, 4].map((i) => [t['q' + i], t['a' + i]]);
   const scripts = ['chess.js', 'board.js', 'i18n.js', 'games.js', 'builder.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');
-  return head(p, lang, p.title[lang], p.desc[lang], [orgLd(), faqLd(faq, lang)]) + `<body>\n${header(p, lang)}\n<main>${home}</main>\n${footer(p, lang)}\n${scripts}\n</body></html>`;
+  return head(p, lang, p.title[lang], p.desc[lang], [orgLd(), faqLd(faq, lang)]) + `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n<main>${home}</main>\n${footer(p, lang)}\n${scripts}\n</body></html>`;
 }
 
 /* ---------- bygg ---------- */

@@ -41,6 +41,8 @@ under Settings → Pages → Source: GitHub Actions.
 | `public/assets/builder.js` | Byggaren på startsidan |
 | `public/assets/tool.js` | Gratisverktyget PGN/FEN till bild |
 | `public/assets/i18n.js` | Byggarens texter på båda språken |
+| `public/assets/room.jpg` | Rummet i väggvyn: en 3D-rendering (Blender) rakt framifrån, där 200 cm vägg fyller bildens bredd |
+| `tools/render-room.py` | Skriptet som renderar rummet: `pip install bpy` och `python3 tools/render-room.py -- room.png 1.0 64` |
 | `public/assets/pieces/` | Pjäsdesigner, se `NOTICE.md` där |
 
 Sidor skrivs på båda språken i samma fil. `[[id|text]]` blir en länk till
@@ -78,4 +80,7 @@ läggs upp publikt:
 - [ ] **Guiderna för Chess.com och Lichess** beskriver menyerna i ord och
       saknar skärmbilder. Kontrollera stegen mot dagens gränssnitt.
 - [ ] **Namnet Chessframe** är inte kontrollerat som varumärke eller domän.
-- [ ] **Riktiga foton** av inramade tavlor saknas.
+- [ ] **Riktiga foton** av inramade tavlor saknas. Väggvyn är en 3D-rendering
+      av ett rum med produkten pålagd i webbläsaren, inte ett foto.
+- [ ] **Tillvalet komplett pjäsuppsättning** (395 kr) är ett antagande, liksom
+      att brädet annars levereras med bara pjäserna i ställningen.

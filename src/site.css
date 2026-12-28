@@ -62,11 +62,12 @@
 .figwall .frame{box-shadow:0 30px 40px -18px rgba(23,33,43,.45),0 6px 10px -4px rgba(23,33,43,.3)}
 .figwall figcaption{font-size:14.5px;color:var(--muted);margin-top:18px}
 
-/* ---------- Förhandsvisning i 3D: framifrån, från sidan och på en vägg ---------- */
+/* ---------- Förhandsvisning: framifrån, från sidan (3D) och på en vägg i skala ---------- */
 .studio h1{font-size:clamp(40px,5.6vw,76px)}
 .bench{margin-top:28px}
-.scene{width:100%;max-width:560px;perspective:1400px;--s:2}
-.room{position:relative;width:100%;display:flex;justify-content:center;transform-style:preserve-3d;transition:transform .45s}
+.scene{width:100%;max-width:560px;perspective:1400px;container-type:inline-size}
+/* --u är en centimeter i väggvyn: rummets bild motsvarar 200 cm vägg på bredden. */
+.room{position:relative;width:100%;display:flex;justify-content:center;transform-style:preserve-3d;transition:transform .45s;--u:.5cqw}
 .obj{position:relative;transform-style:preserve-3d;transform:translateZ(var(--d));--d:10px;--edge:#1b1b1b;--w:50;--h:70}
 .lift{position:absolute;inset:0;pointer-events:none;display:none;line-height:0}
 .lift svg{width:100%;height:100%;display:block}
@@ -78,30 +79,23 @@
 .edge.l{top:0;left:0;width:var(--d);height:100%;transform-origin:left center;transform:rotateY(90deg);filter:brightness(.55)}
 .edge.t{top:0;left:0;width:100%;height:var(--d);transform-origin:center top;transform:rotateX(-90deg);filter:brightness(1.12)}
 .edge.b{bottom:0;left:0;width:100%;height:var(--d);transform-origin:center bottom;transform:rotateX(90deg);filter:brightness(.45)}
-.floor,.sb{display:none}
-.scene:not([data-view="front"]) .edge{display:block}
-.scene:not([data-view="front"]) .obj[data-p="board"] .lift{display:block}
+.scene[data-view="side"] .edge{display:block}
+.scene[data-view="side"] .obj[data-p="board"] .lift{display:block}
 .scene[data-view="side"]{padding:18px 0}
 .scene[data-view="side"] .room{transform:rotateY(-40deg) rotateX(6deg)}
 .scene[data-view="side"] .obj{width:min(78%,360px)}
-.scene[data-view="wall"]{padding:6px 0 calc(var(--s)*34px)}
-.scene[data-view="wall"] .room{display:block;height:calc(var(--s)*200px);transform:rotateY(-22deg);background:linear-gradient(180deg,#ECEDE9,#DCDED8);box-shadow:0 0 0 1px rgba(23,33,43,.08)}
-.stage .scene[data-view="wall"] .obj,.scene[data-view="wall"] .obj{position:absolute;width:calc(var(--s)*var(--w)*1px);left:calc(50% - var(--s)*var(--w)*.5px);bottom:calc((148 - var(--h)/2)*var(--s)*1px)}
-.scene[data-view="wall"] .obj .frame{box-shadow:0 1px 0 rgba(255,255,255,.25) inset,calc(var(--d)*-.6) calc(var(--d)*.8) calc(var(--d)*1.2) rgba(23,33,43,.28)}
-.scene[data-view="wall"] .floor{display:block;position:absolute;left:0;right:0;top:100%;height:calc(var(--s)*70px);background:linear-gradient(180deg,#B5A283,#CCBDA3);transform-origin:center top;transform:rotateX(90deg)}
-.scene[data-view="wall"] .sb{display:block;position:absolute;bottom:calc(var(--s)*14px);left:calc(50% - var(--s)*70px);width:calc(var(--s)*140px);height:calc(var(--s)*50px);transform-style:preserve-3d}
-.sb::before,.sb::after{content:"";position:absolute;top:100%;width:calc(var(--s)*4px);height:calc(var(--s)*14px);background:#3F2E20;transform:translateZ(calc(var(--s)*34px))}
-.sb::before{left:6%}.sb::after{right:6%}
-.sb i{position:absolute;display:block}
-.sb .f{inset:0;background:linear-gradient(90deg,#7C5E41 0 49.6%,#5F4730 49.6% 50.4%,#7C5E41 50.4%);transform:translateZ(calc(var(--s)*38px))}
-.sb .t{left:0;top:0;width:100%;height:calc(var(--s)*38px);background:#9A7A57;transform-origin:center top;transform:rotateX(90deg)}
-.sb .r{right:0;top:0;height:100%;width:calc(var(--s)*38px);background:#5C442E;transform-origin:right center;transform:rotateY(90deg)}
+/* Väggvyn: ett renderat rum som bakgrund. Produkten läggs på i rätt skala, med ljus och skugga från samma håll som i rummet. */
+.scene[data-view="wall"]{perspective:none}
+.scene[data-view="wall"] .room{display:block;aspect-ratio:1200/1410;background:#D9D7D1 url(room.jpg) center/cover no-repeat;border-radius:16px;overflow:hidden;transform:none}
+.stage .scene[data-view="wall"] .obj,.scene[data-view="wall"] .obj{position:absolute;transform:none;width:calc(var(--u)*var(--w));left:calc(50% - var(--u)*var(--w)/2);bottom:calc(var(--u)*(178 - var(--h)/2));filter:brightness(.94) saturate(.9)}
+.scene[data-view="wall"] .obj .frame{box-shadow:calc(var(--u)*.4) calc(var(--u)*.7) calc(var(--u)*.9) rgba(24,22,20,.32),calc(var(--u)*2) calc(var(--u)*3.4) calc(var(--u)*6) rgba(24,22,20,.2)}
+.scene[data-view="wall"] .obj::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(255,255,255,.12),rgba(255,255,255,0) 38%,rgba(0,0,0,.1))}
 .views{align-self:center}
 .views button{padding:6px 12px;font-size:14px}
-.views button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
-.stage.zoomed{position:fixed;inset:0;z-index:60;margin:0;border:0;flex-direction:column;justify-content:center;align-items:center;overflow:auto;padding:20px;box-shadow:none}
+.stage.zoomed{position:fixed;inset:0;z-index:60;margin:0;border-radius:0;flex-direction:column;justify-content:center;align-items:center;overflow:auto;padding:20px;box-shadow:none}
 .stage.zoomed .obj{width:min(84vw,calc((100vh - 240px)*.66))}
 .stage.zoomed .scene[data-view="side"] .obj{width:min(64vw,calc((100vh - 260px)*.6))}
+.stage.zoomed .scene[data-view="wall"]{max-width:min(92vw,calc((100vh - 200px)*.85))}
 .stage.zoomed figcaption{text-align:center}
 .stage.zoomed #frame{cursor:zoom-out}
 .figrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:36px 0 8px;align-items:end}
@@ -120,3 +114,77 @@
 .fold[open] .foldbtn::after{transform:translateY(2px) rotate(-135deg)}
 .fold summary:hover .foldbtn{background:var(--wall)}
 .foldbody{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+
+/* ---------- Yta och djup: mjuka, låga skuggor i stället för kantlinjer ---------- */
+:root{--wall:#EEEFEC;--wall-2:#E4E6E1;--paper:#FDFDFB;--line:#DCDFD9;--r:18px;--rs:10px;
+  --sh1:0 1px 2px rgba(23,33,43,.04),0 10px 30px rgba(23,33,43,.07);
+  --sh2:0 2px 6px rgba(23,33,43,.05),0 24px 60px rgba(23,33,43,.11)}
+body{background:radial-gradient(1100px 520px at 16% -8%,#F8F9F6 0,rgba(248,249,246,0) 70%) no-repeat,var(--wall)}
+h1,h2{letter-spacing:-.02em}
+.card,.cta,.cardlink,.tool,dialog{border:0;border-radius:var(--r);box-shadow:var(--sh1);background:var(--paper)}
+.card{padding:26px}
+.cta{padding:28px 32px}
+dialog{box-shadow:var(--sh2);padding:32px}
+.cardlink{transition:box-shadow .25s,transform .25s}
+.cardlink:hover{box-shadow:var(--sh2);transform:translateY(-2px)}
+.btn{border-radius:999px;padding:13px 26px;box-shadow:0 1px 2px rgba(23,33,43,.2),0 8px 20px rgba(23,33,43,.14)}
+.btn.ghost{box-shadow:none}
+.top nav .btn{box-shadow:none}
+.sm,.foldbtn,.top nav .langlink{border-radius:999px;border-color:rgba(23,33,43,.2)}
+.sm.solid{border-color:var(--ink)}
+textarea,input[type=text]{border-radius:var(--rs);border-color:var(--line);box-shadow:inset 0 1px 2px rgba(23,33,43,.05)}
+.opt span{border:0;border-radius:var(--rs);background:#fff;padding:9px 13px;box-shadow:0 0 0 1px rgba(23,33,43,.09),0 1px 2px rgba(23,33,43,.05);transition:box-shadow .2s}
+.opt input:checked+span{border:0;box-shadow:0 0 0 2px var(--ink),0 8px 18px rgba(23,33,43,.12)}
+#psetOpts .opt span{background:#F4F5F2}
+.sw{width:22px;height:22px;border:0;border-radius:6px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%,rgba(0,0,0,.2)),var(--c,#ccc);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 0 0 1px rgba(0,0,0,.14),0 1px 2px rgba(0,0,0,.18)}
+.sw.two{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 50%),linear-gradient(135deg,var(--a) 50%,var(--b) 50%)}
+.tabs{border:0;background:var(--wall-2);border-radius:12px;padding:4px;gap:2px}
+.tabs button{border-radius:9px;color:var(--ink)}
+.tabs button[aria-selected="true"],.views button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(23,33,43,.12),0 4px 10px rgba(23,33,43,.07)}
+.stage{border:0;border-radius:24px;background:linear-gradient(180deg,#E6E8E3,#F1F2EF);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),var(--sh1)}
+.band{border:0}
+.steps li{border-top:1px solid var(--line)}
+.faq details,.faq details:last-child,.faqlist details,.faqlist details:last-child{border-color:var(--line)}
+.art th{border-bottom-color:rgba(23,33,43,.35)}
+.art pre,.art code{border:0;border-radius:var(--rs);box-shadow:0 0 0 1px rgba(23,33,43,.07)}
+.gamecard svg{border:0;border-radius:8px}
+#tboard{border:0;border-radius:12px;overflow:hidden;box-shadow:var(--sh1)}
+#editor{border:0;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px rgba(23,33,43,.3)}
+.sum .tot{border-top-color:var(--line)}
+footer{background:var(--ink);color:#AEB6BD;border:0;padding:56px 0 48px;margin-top:0}
+.fcols b{color:#fff}.fcols a{color:#AEB6BD}.fcols a:hover{color:#fff}
+
+/* ---------- Ramen: geringsskurna hörn och ljus snett uppifrån vänster ---------- */
+.frame{position:relative;--fr:#1b1b1b;background:linear-gradient(90deg,color-mix(in srgb,var(--fr),#fff 9%) 50%,color-mix(in srgb,var(--fr),#000 24%) 50%);
+  box-shadow:0 2px 3px rgba(23,33,43,.12),0 14px 28px rgba(23,33,43,.14),0 44px 70px -24px rgba(23,33,43,.26)}
+.frame::before,.frame::after{content:"";position:absolute;left:0;right:0;padding-top:4.2%}
+.frame::before{top:0;background:color-mix(in srgb,var(--fr),#fff 18%);clip-path:polygon(0 0,100% 0,95.8% 100%,4.2% 100%)}
+.frame::after{bottom:0;background:color-mix(in srgb,var(--fr),#000 36%);clip-path:polygon(4.2% 0,95.8% 0,100% 100%,0 100%)}
+.frame[data-f="ek"]{--fr:#C6A476}.frame[data-f="valnot"]{--fr:#573826}.frame[data-f="vit"]{--fr:#EFEFEA}.frame[data-f="massing"]{--fr:#B0904A}
+.frame .glass{position:relative;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+/* skugga från ramens djup på papperets övre och vänstra kant, och en svag reflex i glaset */
+.frame .glass::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;box-shadow:inset 2px 3px 6px rgba(0,0,0,.26)}
+.frame .glass::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.17),rgba(255,255,255,0) 28%,rgba(255,255,255,0) 72%,rgba(255,255,255,.07))}
+.frame[data-p="board"]::before,.frame[data-p="board"]::after,.frame[data-p="board"] .glass::before,.frame[data-p="board"] .glass::after{display:none}
+.frame[data-p="board"]{box-shadow:0 2px 3px rgba(23,33,43,.14),0 14px 28px rgba(23,33,43,.16),0 44px 70px -24px rgba(23,33,43,.28)}
+
+/* ---------- Rumsbilden på startsidan ---------- */
+.showcase{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;padding-top:24px;padding-bottom:96px}
+.showcase h2{font-size:clamp(38px,5vw,64px);margin-bottom:28px}
+.showcase dl{margin:0;display:grid;gap:22px}
+.showcase dt{font-weight:600;border-top:1px solid var(--line);padding-top:14px;margin-bottom:4px}
+.showcase dd{margin:0;color:#35424D;font-size:16px}
+.roomfig{margin:0}
+.roomfig .scene{max-width:none}
+.roomfig .room{border-radius:24px;box-shadow:var(--sh2)}
+.roomfig figcaption{font-size:13.5px;color:var(--muted);margin-top:14px}
+@media(max-width:860px){.showcase{grid-template-columns:1fr;gap:32px;padding-bottom:64px}}
+@media(max-width:900px){.stage{border-radius:0 0 20px 20px;box-shadow:0 12px 30px -14px rgba(23,33,43,.3)}}
+/* På dator ska hela förhandsvisningen rymmas i fönstret medan den följer med. */
+@media(min-width:901px){
+  .stage:not(.zoomed) .obj{width:min(100%,430px,calc((100vh - 250px)*.7))}
+  .stage:not(.zoomed) .scene[data-view="side"] .obj{width:min(78%,360px,calc((100vh - 270px)*.62))}
+  .stage:not(.zoomed) .scene[data-view="wall"]{max-width:min(560px,calc((100vh - 230px)*.84))}
+}
+/* På mobil ligger menylänkarna bara i sidfoten, så att byggaren kommer direkt. */
+@media(max-width:700px){.top nav a:not(.btn):not(.langlink){display:none}.top{padding-top:14px;padding-bottom:10px}.studio h1{font-size:36px}}

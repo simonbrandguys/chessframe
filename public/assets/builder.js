@@ -7,9 +7,10 @@ var LANG=document.documentElement.lang==='en'?'en':'sv',BASE=document.documentEl
 var OPERA_END='1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5';
 var SIZES={s:{n:'30 × 40 cm',h:400,p:695},m:{n:'50 × 70 cm',h:420,p:995},l:{n:'70 × 100 cm',h:428,p:1495}};
 var FRAMES={svart:{c:'#1b1b1b',p:0},ek:{c:'#C6A476',p:0},valnot:{c:'#4E3221',p:150},vit:{c:'#F4F4F0',p:0},massing:{c:'#B8964E',p:250}};
+var FULLSET=395;
 var BSIZES={b40:{n:'40 × 40 cm',p:2495},b55:{n:'55 × 55 cm',p:3495}},WOODS=CF.WOODS;
 var START=CF.START,THEMES=CF.THEMES,PSETS=CF.PSETS,fenToArr=CF.fenToArr;
-var state={lang:LANG,mode:'pgn',pgn:'',demo:'opera',ply:-1,board:null,title:'',sub:'',tEdited:false,size:'m',frame:'svart',theme:'filt',pset:'cburnett',moves:true,hl:true,coords:true,flip:false,sv:null,elo:false,eloW:'',eloB:'',product:'print',wood:'lonn',bsize:'b40',view:'front'};
+var state={lang:LANG,mode:'pgn',pgn:'',demo:'opera',ply:-1,board:null,title:'',sub:'',tEdited:false,size:'m',frame:'svart',theme:'filt',pset:'cburnett',moves:true,hl:true,coords:true,flip:false,sv:null,elo:false,eloW:'',eloB:'',product:'print',wood:'lonn',bsize:'b40',view:'front',fullSet:false};
 var game=null,uid=0,urls={},sel=null,drag=null;
 
 function t(k,v){var s=T[state.lang][k];if(v)Object.keys(v).forEach(function(x){s=s.replace('{'+x+'}',v[x])});return s}
@@ -53,7 +54,6 @@ var DIM={s:[30,40,2.2],m:[50,70,2.5],l:[70,100,3],b40:[40,40,3],b55:[55,55,3.4]}
 function dim(){return DIM[state.product==='board'?state.bsize:state.size]}
 function fit(){
   var sc=$('scene'),ob=$('obj'),d=dim();
-  sc.style.setProperty('--s',(sc.clientWidth/190).toFixed(3));
   ob.style.setProperty('--d',(ob.offsetWidth*d[2]/d[0]).toFixed(1)+'px');
 }
 function scene(){
@@ -62,12 +62,12 @@ function scene(){
   $('scene').dataset.view=v;ob.dataset.p=state.product;
   ob.style.setProperty('--w',d[0]);ob.style.setProperty('--h',d[1]);
   ob.style.setProperty('--edge',bd?WOODS[state.wood].fr:FRAMES[state.frame].c);
-  var lift=(bd&&v!=='front')?CF.wallBoardSvg({arr:current().arr,flip:state.flip,piece:piece,piecesLayer:true}):'';
+  var lift=(bd&&v==='side')?CF.wallBoardSvg({arr:current().arr,flip:state.flip,piece:piece,piecesLayer:true}):'';
   ['lift1','lift2','lift3'].forEach(function(i){$(i).innerHTML=lift});
   [['vFront','front'],['vSide','side'],['vWall','wall']].forEach(function(p){$(p[0]).setAttribute('aria-pressed',p[1]===v)});
   fit();
 }
-function price(){return state.product==='board'?BSIZES[state.bsize].p:SIZES[state.size].p+FRAMES[state.frame].p}
+function price(){return state.product==='board'?BSIZES[state.bsize].p+(state.fullSet?FULLSET:0):SIZES[state.size].p+FRAMES[state.frame].p}
 function kr(n){return state.lang==='sv'?n.toLocaleString('sv-SE')+' kr':n.toLocaleString('en-GB')+' SEK'}
 function fname(){return t('frames')[state.frame].toLowerCase()}
 function renderEditor(){
@@ -87,6 +87,7 @@ function render(){
   ['oMoves','oHl','oElo'].forEach(function(i){$(i).parentNode.hidden=bd});
   if(bd)$('eloRow').hidden=true;$('boardNote').hidden=!bd;
   ['title','sub'].forEach(function(i){$(i).parentNode.hidden=bd});
+  $('oFull').parentNode.hidden=!bd;$('oFull').checked=state.fullSet;$('oFullP').textContent='+ '+kr(FULLSET);
   $('gameSum').textContent=(state.title||t('yours'))+((state.mode==='pgn'&&game&&state.ply>0)?', '+label(state.ply-1):'');$('capPrice').textContent=kr(price());
   var pg=state.mode==='pgn';
   $('pgnPane').hidden=!pg;$('posPane').hidden=pg;$('momentCard').hidden=!pg||!game;
@@ -97,13 +98,13 @@ function render(){
   if(!pg)renderEditor();
   $('posFromGame').disabled=!game;
   $('sum').innerHTML='<dt>'+t('sPrint',{s:SIZES[state.size].n})+'</dt><dd>'+kr(SIZES[state.size].p)+'</dd><dt>'+t('sFrame',{f:fname()})+'</dt><dd>'+(FRAMES[state.frame].p?'+ '+kr(FRAMES[state.frame].p):t('incl'))+'</dd><dt>'+t('ship')+'</dt><dd>'+t('incl')+'</dd><dt class="tot">'+t('total')+'</dt><dd class="tot">'+kr(price())+'</dd>';
-  if(bd)$('sum').innerHTML='<dt>'+t('sBoard',{s:BSIZES[state.bsize].n})+'</dt><dd>'+kr(BSIZES[state.bsize].p)+'</dd><dt>'+t('sPieces')+'</dt><dd>'+t('incl')+'</dd><dt>'+t('ship')+'</dt><dd>'+t('incl')+'</dd><dt class="tot">'+t('total')+'</dt><dd class="tot">'+kr(price())+'</dd>';
+  if(bd)$('sum').innerHTML='<dt>'+t('sBoard',{s:BSIZES[state.bsize].n})+'</dt><dd>'+kr(BSIZES[state.bsize].p)+'</dd><dt>'+t('sPieces')+'</dt><dd>'+t('incl')+'</dd>'+(state.fullSet?'<dt>'+t('sFull')+'</dt><dd>+ '+kr(FULLSET)+'</dd>':'')+'<dt>'+t('ship')+'</dt><dd>'+t('incl')+'</dd><dt class="tot">'+t('total')+'</dt><dd class="tot">'+kr(price())+'</dd>';
   try{localStorage.setItem('cf-state-v1',JSON.stringify(state))}catch(e){}
 }
 function buildOpts(){
   function mk(id,name,keys,html){$(id).innerHTML=keys.map(function(k){return'<label class="opt"><input type="radio" name="'+name+'" id="'+name+'-'+k+'" value="'+k+'"'+(state[name]===k?' checked':'')+'><span>'+html(k)+'</span></label>'}).join('')}
   mk('sizeOpts','size',Object.keys(SIZES),function(k){return SIZES[k].n+', '+kr(SIZES[k].p)});
-  mk('frameOpts','frame',Object.keys(FRAMES),function(k){return'<i class="sw" style="background:'+FRAMES[k].c+'"></i>'+t('frames')[k]+(FRAMES[k].p?' + '+kr(FRAMES[k].p):'')});
+  mk('frameOpts','frame',Object.keys(FRAMES),function(k){return'<i class="sw" style="--c:'+FRAMES[k].c+'"></i>'+t('frames')[k]+(FRAMES[k].p?' + '+kr(FRAMES[k].p):'')});
   mk('themeOpts','theme',Object.keys(THEMES),function(k){return'<i class="sw two" style="--a:'+THEMES[k].l+';--b:'+(k==='bok'?'#9aa0a6':THEMES[k].d)+'"></i>'+t('themes')[k]});
   mk('productOpts','product',['print','board'],function(k){return t(k==='print'?'prodPrint':'prodBoard')});
   mk('woodOpts','wood',Object.keys(WOODS),function(k){return'<i class="sw two" style="--a:'+WOODS[k].l+';--b:'+WOODS[k].d+'"></i>'+t('woods')[k]});
@@ -199,7 +200,7 @@ function start(saved){
   $('first').onclick=function(){state.ply=0;render()};$('last').onclick=function(){state.ply=game.san.length;render()};
   $('prev').onclick=function(){if(state.ply>0)state.ply--;render()};$('next').onclick=function(){if(state.ply<game.san.length)state.ply++;render()};
   $('title').oninput=function(e){state.title=e.target.value;state.tEdited=true;render()};$('sub').oninput=function(e){state.sub=e.target.value;state.tEdited=true;render()};
-  [['oMoves','moves'],['oHl','hl'],['oCoords','coords'],['oFlip','flip'],['oSv','sv']].forEach(function(p){$(p[0]).onchange=function(e){state[p[1]]=e.target.checked;render()}});
+  [['oFull','fullSet'],['oMoves','moves'],['oHl','hl'],['oCoords','coords'],['oFlip','flip'],['oSv','sv']].forEach(function(p){$(p[0]).onchange=function(e){state[p[1]]=e.target.checked;render()}});
   ['size','frame','theme','pset','product','wood','bsize'].forEach(function(n){$(n+'Opts').addEventListener('change',function(e){state[n]=e.target.value;
     if(n==='pset')loadSet(state.pset).then(function(){msg('psetMsg','');render()},function(){msg('psetMsg',t('ePieces'),true)});else render()})});
   $('editor').addEventListener('pointerdown',function(e){var i=sqAt(e);if(i>=0)onDown(i,state.board[i],e)});
