@@ -86,7 +86,8 @@ kf = lathe('knightfoot', KFOOT, ebony)
 kh = profile_cut('knighthead', kn, 0.064, 0.016, ebony); kh.location = (0, 0, 0.0245); kh.parent = kf
 kf.location = (-0.014, -0.004, 0); kf.rotation_euler = (0, 0, math.radians(26))
 
-bpy.ops.mesh.primitive_plane_add(size=4, location=(0, 0, 0)); bpy.context.object.is_shadow_catcher = True
+if 'noshadow' not in argv:
+    bpy.ops.mesh.primitive_plane_add(size=4, location=(0, 0, 0)); bpy.context.object.is_shadow_catcher = True
 
 def area(loc, size, energy, color=(1, 1, 1), look=(0, 0.02, 0.05)):
     bpy.ops.object.light_add(type='AREA', location=loc); L = bpy.context.object
