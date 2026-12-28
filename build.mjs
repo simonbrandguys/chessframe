@@ -23,7 +23,7 @@ const has = (p, lang) => langsOf(p).includes(lang);
 const OUT = 'dist';
 const esc = CF.esc;
 // V ändras när stilmallar eller skript ändras och läggs på adresserna, så att ingen sitter kvar med en gammal version i webbläsarens cache.
-const V = createHash('sha1').update(['src/fonts.css', 'src/base.css', 'src/site.css', ...fs.readdirSync('public/assets').filter((f) => f.endsWith('.js')).map((f) => 'public/assets/' + f)].map((f) => fs.readFileSync(f)).join('')).digest('hex').slice(0, 8);
+const V = createHash('sha1').update(['src/fonts.css', 'src/base.css', 'src/site.css', ...fs.readdirSync('public/assets').filter((f) => /\.(js|webp|jpg)$/.test(f)).map((f) => 'public/assets/' + f)].map((f) => createHash('sha1').update(fs.readFileSync(f)).digest('hex')).join('')).digest('hex').slice(0, 8);
 // NOINDEX=1 döljer hela sajten för sökmotorer. Används av förhandsversionen.
 const NOINDEX = process.env.NOINDEX === '1';
 
@@ -236,7 +236,7 @@ function renderTool(p, lang) {
 }
 function renderHome(p, lang) {
   const b = base(p, lang), t = T[lang];
-  let home = fs.readFileSync('src/home.html', 'utf8').replace(/\{\{base\}\}/g, b);
+  let home = fs.readFileSync('src/home.html', 'utf8').replace(/\{\{base\}\}/g, b).replace(/\{\{v\}\}/g, V);
   // Texterna i byggaren ligger i assets/i18n.js. Här skrivs de in i HTML:en så att sidan är läsbar utan skript.
   home = home.replace(/(<[^>]*\sdata-t="(\w+)"[^>]*>)([^<]*)/g, (m, open, key) => { if (!(key in t)) throw new Error('Saknar text ' + key); return open + esc(t[key]); });
   const explore = HOME_ONLY.includes(lang) ? '' : `<section class="wrap explore"><h2>${UI[lang].explore}</h2>${cardsHtml(['wall-board', 'moment-mate', 'games', 'gifts', 'tool-pgn', 'guides'], p, lang)}</section>\n`;
@@ -253,7 +253,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('public', OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets/games.js'), '/* Genereras från src/games.json av build.mjs. */\nvar CF_GAMES=' + JSON.stringify(GAMES) + ';\n');
 fs.writeFileSync('public/assets/games.js', '/* Genereras från src/games.json av build.mjs. */\nvar CF_GAMES=' + JSON.stringify(GAMES) + ';\n');
-fs.writeFileSync(path.join(OUT, 'assets/site.css'), fs.readFileSync('src/fonts.css', 'utf8') + fs.readFileSync('src/base.css', 'utf8') + fs.readFileSync('src/site.css', 'utf8'));
+fs.writeFileSync(path.join(OUT, 'assets/site.css'), (fs.readFileSync('src/fonts.css', 'utf8') + fs.readFileSync('src/base.css', 'utf8') + fs.readFileSync('src/site.css', 'utf8')).replace('url(room.jpg)', `url(room.jpg?v=${V})`));
 const render = { home: renderHome, article: renderArticle, game: renderGame, games: renderGamesIndex, tool: renderTool };
 let n = 0;
 for (const p of ALL) for (const lang of langsOf(p)) {
