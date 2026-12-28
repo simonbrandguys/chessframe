@@ -1,0 +1,10 @@
+{
+  "name": "chessframe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chessframe: framed prints of chess games. Static site in Swedish and English.",
+  "scripts": {
+    "build": "node build.mjs",
+    "serve": "node build.mjs && npx --yes serve dist"
+  }
+}

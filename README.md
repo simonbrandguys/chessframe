@@ -1,0 +1,70 @@
+# Chessframe
+
+Inramade tavlor av schackpartier. Det här repot innehåller hela sajten som
+statisk HTML på svenska och engelska: startsidan med byggaren, sidor per
+sökavsikt, kända partier, gratisverktyg och guider.
+
+## Kom igång
+
+Kräver Node 18 eller senare. Inga beroenden behöver installeras.
+
+```
+node build.mjs        # bygger sajten till dist/
+npm run serve         # bygger och startar en lokal server
+```
+
+`dist/` är färdig att lägga upp på vilken statisk webbhost som helst.
+Mappen checkas inte in.
+
+## Struktur
+
+| Sökväg | Innehåll |
+| --- | --- |
+| `build.mjs` | Byggskriptet: mallar, länkar, hreflang, sitemap, strukturerad data, statiska diagram |
+| `src/site.mjs` | Domän, kontaktadress, meny och korta gränssnittstexter |
+| `src/pages.mjs` | Ögonblickssidor, presentsidor, klubbsida, verktygssidor, jämförelse, om |
+| `src/guides.mjs` | Guiderna |
+| `src/games.json` | Dragen i de kända partierna |
+| `src/games-text.mjs` | Texterna till de kända partierna och vilket drag tavlan visar |
+| `src/home.html` | Startsidans innehåll och byggarens HTML |
+| `src/base.css`, `src/site.css` | Stilmallar, slås ihop till `assets/site.css` |
+| `public/assets/board.js` | Delad brädlogik: FEN, PGN, diagram och tryck som SVG |
+| `public/assets/builder.js` | Byggaren på startsidan |
+| `public/assets/tool.js` | Gratisverktyget PGN/FEN till bild |
+| `public/assets/i18n.js` | Byggarens texter på båda språken |
+| `public/assets/pieces/` | Pjäsdesigner, se `NOTICE.md` där |
+
+Sidor skrivs på båda språken i samma fil. `[[id|text]]` blir en länk till
+sidan med det id:t på rätt språk, och `{{cta|rubrik|knapp|parametrar}}` blir
+en ruta som leder till byggaren. Byggaren tar emot `?game=<id>&ply=<n>` och
+`?fen=<ställning>` i adressen.
+
+### Lägga till ett känt parti
+
+1. Lägg till partiet i `src/games.json` med ett eget `id`.
+2. Lägg till text och `ply` under samma id i `src/games-text.mjs`.
+3. Kör `node build.mjs`. Bygget avbryts om något drag är ogiltigt.
+
+## Före lansering
+
+Det här är platshållare eller antaganden och måste ses över innan sajten
+läggs upp publikt:
+
+- [ ] **Domän och kontaktadress** i `src/site.mjs` (`chessframe.example`).
+- [ ] **Kassan är inte inkopplad.** Beställningsknappen visar bara en
+      sammanfattning.
+- [ ] **Priser, material, leveranstid och offertvillkor** är exempel. De står
+      i `src/site.mjs` (`from`), `public/assets/builder.js` (`SIZES`,
+      `FRAMES`), `public/assets/i18n.js` och i texterna i `src/`.
+- [ ] **Product- och Offer-data** saknas medvetet i den strukturerade datan
+      tills priserna är riktiga.
+- [ ] **Pjäslicenserna**, se `public/assets/pieces/NOTICE.md`.
+- [ ] **Kända partier:** alla drag är kontrollerade som lagliga, men bara tre
+      partier (Kasparov–Topalov, Fischer–Spasskij, Rotlewi–Rubinstein) är
+      avstämda mot källor. Stäm av de övriga sex mot en partidatabas.
+- [ ] **Jämförelsesidan** bygger på konkurrenternas sidor den 28 december
+      2026. Kontrollera uppgifterna igen.
+- [ ] **Guiderna för Chess.com och Lichess** beskriver menyerna i ord och
+      saknar skärmbilder. Kontrollera stegen mot dagens gränssnitt.
+- [ ] **Namnet Chessframe** är inte kontrollerat som varumärke eller domän.
+- [ ] **Riktiga foton** av inramade tavlor saknas.

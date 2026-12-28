@@ -1,0 +1,29 @@
+<div class="tool" id="tool" data-sample="{{sample}}" data-empty="{{u.tEmpty}}" data-read="{{u.tRead}}" data-engine="{{u.tEngine}}" data-pieces="{{u.tPieces}}" data-start="{{u.tStart}}" data-moveof="{{u.tMoveOf}}" data-fen="{{u.tFen}}" data-export="{{u.tExport}}">
+  <div class="tool-in">
+    <label class="f" for="tin">{{u.toolLabel}}<textarea id="tin" spellcheck="false" placeholder="{{placeholder}}"></textarea></label>
+    <div class="row">
+      <button type="button" class="sm solid" id="tgo">{{u.toolGo}}</button>
+      <button type="button" class="sm" id="tsample">{{u.toolSample}}</button>
+    </div>
+    <p class="msg" id="tmsg" aria-live="polite"></p>
+    <div id="tmove" hidden>
+      <p class="now" id="tnow"></p>
+      <input type="range" id="tply" min="0" max="0" value="0" aria-label="{{u.toolMove}}">
+    </div>
+    <div class="row">
+      <label class="f" for="ttheme">{{u.toolBoard}}
+        <select id="ttheme" class="sm"><option value="filt">{{u.thFilt}}</option><option value="grafit">{{u.thGrafit}}</option><option value="valnot">{{u.thValnot}}</option><option value="bok">{{u.thBok}}</option></select></label>
+      <label class="f" for="tset">{{u.toolPieces}}<select id="tset" class="sm"></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="tcoords" checked><span>{{u.toolCoords}}</span></label>
+    <label class="chk"><input type="checkbox" id="tflip"><span>{{u.toolFlip}}</span></label>
+  </div>
+  <div class="tool-out">
+    <div id="tboard"></div>
+    <div class="row">
+      <button type="button" class="sm solid" id="tpng">{{u.toolPng}}</button>
+      <button type="button" class="sm" id="tsvg">{{u.toolSvg}}</button>
+      <button type="button" class="sm" id="tframe">{{u.toolFrame}}</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,45 @@
+// Inställningar och korta gränssnittstexter som delas av alla sidor.
+// BYT FÖRE LANSERING: url och email är platshållare.
+export const SITE = {
+  name: 'Chessframe',
+  url: 'https://chessframe.example',
+  email: 'hello@chessframe.example',
+};
+
+// Sidor i huvudmenyn (id från src/pages.mjs och src/guides.mjs).
+export const NAV = ['games', 'gifts', 'tool-pgn', 'guides'];
+
+export const UI = {
+  sv: {
+    menu: 'Meny', build: 'Bygg din tavla', from: 'från 695 kr',
+    oneLiner: 'Chessframe gör inramade tavlor av schackpartier: klistra in PGN eller FEN, välj ögonblick och få tavlan hemskickad.',
+    fMake: 'Gör en tavla', fGift: 'Presenter', fLearn: 'Partier och verktyg', fAbout: 'Om Chessframe',
+    credits: 'Pjäsdesigner ur Lichess öppna samling:',
+    faq: 'Vanliga frågor', explore: 'Mer på Chessframe',
+    finalPos: 'slutställningen', shown: 'Tavlan visar', keyMoment: 'Ögonblicket på tavlan', frameThis: 'Gör den här tavlan till din', allMoves: 'Alla drag',
+    movesNote: 'Dragen står med svenska pjäsbokstäver: K kung, D dam, T torn, L löpare, S springare.', moreGames: 'Fler kända partier',
+    toolLabel: 'Klistra in PGN eller FEN', toolGo: 'Visa diagram', toolSample: 'Visa ett exempel', toolMove: 'Drag i partiet',
+    toolBoard: 'Bräde', toolPieces: 'Pjäser', toolCoords: 'Visa koordinater', toolFlip: 'Svart längst ner',
+    toolPng: 'Ladda ner PNG', toolSvg: 'Ladda ner SVG', toolFrame: 'Gör en inramad tavla av den',
+    thFilt: 'Filt', thGrafit: 'Grafit', thValnot: 'Valnöt', thBok: 'Bokdiagram',
+    tEmpty: 'Klistra in en PGN eller FEN först.', tRead: 'Texten gick varken att läsa som PGN eller FEN. Kontrollera att du kopierat hela texten.',
+    tEngine: 'Schackmotorn kunde inte laddas. Ladda om sidan och försök igen.', tPieces: 'Pjäserna kunde inte laddas. Ladda om sidan och försök igen.',
+    tStart: 'Utgångsställningen', tMoveOf: 'drag {a} av {b}', tFen: 'Ställning från FEN', tExport: 'Bilden kunde inte skapas i den här webbläsaren. Prova SVG i stället.',
+  },
+  en: {
+    menu: 'Menu', build: 'Build your frame', from: 'from 695 SEK',
+    oneLiner: 'Chessframe makes framed prints of chess games: paste a PGN or FEN, pick the moment and get the frame delivered.',
+    fMake: 'Make a frame', fGift: 'Gifts', fLearn: 'Games and tools', fAbout: 'About Chessframe',
+    credits: 'Piece designs from the open Lichess collection:',
+    faq: 'Common questions', explore: 'More on Chessframe',
+    finalPos: 'the final position', shown: 'The frame shows', keyMoment: 'The moment on the frame', frameThis: 'Make this frame yours', allMoves: 'All the moves',
+    movesNote: 'Moves are in standard algebraic notation.', moreGames: 'More famous games',
+    toolLabel: 'Paste a PGN or FEN', toolGo: 'Show diagram', toolSample: 'Show an example', toolMove: 'Move in the game',
+    toolBoard: 'Board', toolPieces: 'Pieces', toolCoords: 'Show coordinates', toolFlip: 'Black at the bottom',
+    toolPng: 'Download PNG', toolSvg: 'Download SVG', toolFrame: 'Make a framed print of it',
+    thFilt: 'Felt', thGrafit: 'Graphite', thValnot: 'Walnut', thBok: 'Book diagram',
+    tEmpty: 'Paste a PGN or FEN first.', tRead: 'The text could not be read as PGN or FEN. Check that you copied all of it.',
+    tEngine: 'The chess engine could not load. Reload the page and try again.', tPieces: 'The pieces could not load. Reload the page and try again.',
+    tStart: 'Starting position', tMoveOf: 'move {a} of {b}', tFen: 'Position from FEN', tExport: 'The image could not be created in this browser. Try SVG instead.',
+  },
+};

@@ -1,0 +1,139 @@
+<section class="wrap hero">
+  <div>
+    <h1 data-t="h1">Häng upp ditt bästa parti.</h1>
+    <p class="lead" data-t="lead">Klistra in ett parti från Chess.com eller Lichess, välj draget du vill minnas och få det tryckt, inramat och hemskickat. Matten du aldrig glömmer förtjänar en vägg.</p>
+    <div class="cta">
+      <a class="btn" href="#bygg" data-t="build">Bygg din tavla</a>
+      <a class="btn ghost" href="#sa-funkar-det" data-t="cta2">Se hur det går till</a>
+    </div>
+    <p class="fine" data-t="fine">Tavlan till höger är din. Just nu visar den Operapartiet, Paul Morphy i Paris 1858, tills du läser in ett eget parti.</p>
+  </div>
+  <div class="hang"><a href="#bygg" aria-label="Chessframe"><div class="frame" id="heroFrame"><div class="glass" id="heroPrint"></div></div></a></div>
+</section>
+
+<section class="band" id="sa-funkar-det"><div class="wrap how">
+  <h2 data-t="howH">Från parti till vägg i tre steg</h2>
+  <ol class="steps">
+    <li><h3 data-t="s1h">Läs in partiet</h3><p data-t="s1p">Kopiera PGN från Chess.com, Lichess eller vilken schacksajt som helst och klistra in. Eller dra pjäserna på plats och bygg ställningen själv.</p></li>
+    <li><h3 data-t="s2h">Välj ögonblicket</h3><p data-t="s2p">Bläddra drag för drag till ställningen du vill minnas. Slutmatten, offret som avgjorde eller draget innan motståndaren gav upp.</p></li>
+    <li><h3 data-t="s3h">Välj ram och beställ</h3><p data-t="s3p">Storlek, ram, bräde och pjäser ändras direkt i förhandsvisningen. Det du ser är det som trycks.</p></li>
+  </ol>
+</div></section>
+
+<section class="wrap studio" id="bygg">
+  <h2 data-t="studioH">Bygg din tavla</h2>
+  <p data-t="studioP">Tavlan följer med medan du jobbar, så du ser varje ändring direkt. Inget konto behövs förrän du beställer.</p>
+  <div class="bench">
+    <figure class="stage">
+      <div class="frame" id="frame" role="button" tabindex="0"><div class="glass" id="print"></div></div>
+      <figcaption><b id="capPrice"></b><span id="cap"></span><small data-t="zoomHint">Tryck på tavlan för att förstora</small></figcaption>
+    </figure>
+
+    <div class="panel">
+      <div class="card">
+        <h3><b>1</b> <span data-t="c1">Parti eller position</span></h3>
+        <div class="tabs" role="tablist">
+          <button type="button" role="tab" id="tabPgn" aria-selected="true" data-t="tabPgn">Läs in parti</button>
+          <button type="button" role="tab" id="tabPos" aria-selected="false" data-t="tabPos">Ställ upp själv</button>
+        </div>
+        <div id="pgnPane" class="grp" style="gap:12px">
+          <label class="f" for="pgn"><span data-t="lPaste" style="font-weight:600;color:inherit">PGN eller FEN</span> <span data-t="pgnHelp"></span>
+            <textarea id="pgn" spellcheck="false"></textarea></label>
+          <div class="row">
+            <button type="button" class="sm solid" id="loadPgn" data-t="loadPgn">Läs in partiet</button>
+            <label class="sm" for="file" style="cursor:pointer" data-t="chooseFile">Välj PGN-fil</label>
+            <input type="file" id="file" accept=".pgn,.txt,text/plain" hidden>
+            <select class="sm" id="famous"></select>
+          </div>
+          <p class="msg" id="pgnMsg" aria-live="polite"></p>
+        </div>
+        <div id="posPane" class="grp" style="gap:12px" hidden>
+          <p class="msg" id="fenMsg" aria-live="polite"></p>
+          <p data-t="posHint">Flytta pjäserna precis som på ett vanligt bräde. Släpper du en pjäs på en annan slås den. Dra en pjäs utanför brädet för att ta bort den, och dra in nya från raderna ovanför och under.</p>
+          <div class="edit">
+            <div class="tray" id="trayB"></div>
+            <div id="editor"></div>
+            <div class="tray" id="trayW"></div>
+          </div>
+          <div class="row">
+            <button type="button" class="sm" id="posStart" data-t="posStart">Grundställning</button>
+            <button type="button" class="sm" id="posClear" data-t="posClear">Töm brädet</button>
+            <button type="button" class="sm" id="posFromGame" data-t="posFromGame">Hämta från partiet</button>
+          </div>
+          <p class="hint" data-t="posTap">Utan mus: tryck på en pjäs och sedan på rutan dit den ska.</p>
+        </div>
+      </div>
+
+      <div class="card" id="momentCard">
+        <h3><b>2</b> <span data-t="c2">Välj ögonblicket</span></h3>
+        <p class="now" id="now"></p>
+        <input type="range" id="ply" min="0" max="0" value="0" aria-label="Drag">
+        <div class="row">
+          <button type="button" class="sm" id="first" data-t="first">Start</button>
+          <button type="button" class="sm" id="prev" data-t="prev">Föregående drag</button>
+          <button type="button" class="sm" id="next" data-t="next">Nästa drag</button>
+          <button type="button" class="sm" id="last" data-t="last">Slutställning</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><b>3</b> <span data-t="c3">Utformning</span></h3>
+        <div class="grp"><b data-t="gSize">Storlek</b><div class="opts" id="sizeOpts"></div></div>
+        <div class="grp"><b data-t="gFrame">Ram</b><div class="opts" id="frameOpts"></div></div>
+        <div class="grp"><b data-t="gBoard">Bräde</b><div class="opts" id="themeOpts"></div></div>
+        <div class="grp"><b data-t="gPieces">Pjäser</b><div class="opts" id="psetOpts"></div><p class="msg" id="psetMsg" aria-live="polite"></p></div>
+        <label class="f" for="title"><span data-t="lTitle" style="font-weight:600;color:inherit">Rubrik</span><input type="text" id="title" maxlength="60"></label>
+        <label class="f" for="sub"><span data-t="lSub" style="font-weight:600;color:inherit">Underrad</span><input type="text" id="sub" maxlength="80"></label>
+        <div class="grp">
+          <label class="chk"><input type="checkbox" id="oElo"><span data-t="oElo">Visa spelarnas rating (Elo)</span></label>
+          <div class="elo" id="eloRow" hidden>
+            <label class="f" for="eloW"><span data-t="eloW" style="font-weight:600;color:inherit">Vit</span><input type="text" id="eloW" maxlength="6" inputmode="numeric"></label>
+            <label class="f" for="eloB"><span data-t="eloB" style="font-weight:600;color:inherit">Svart</span><input type="text" id="eloB" maxlength="6" inputmode="numeric"></label>
+          </div>
+        </div>
+        <div class="grp">
+          <label class="chk"><input type="checkbox" id="oMoves"><span data-t="oMoves">Tryck dragen under brädet</span></label>
+          <label class="chk"><input type="checkbox" id="oHl"><span data-t="oHl">Markera senaste draget</span></label>
+          <label class="chk"><input type="checkbox" id="oCoords"><span data-t="oCoords">Visa koordinater</span></label>
+          <label class="chk"><input type="checkbox" id="oFlip"><span data-t="oFlip">Svart längst ner</span></label>
+          <label class="chk"><input type="checkbox" id="oSv"><span data-t="oSv">Svenska pjäsbokstäver (K D T L S)</span></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3><b>4</b> <span data-t="c4">Beställ</span></h3>
+        <dl class="sum" id="sum"></dl>
+        <p class="hint" data-t="priceNote">Exempelpriser. Leverans 4 till 7 arbetsdagar inom Sverige.</p>
+        <button type="button" class="btn" id="order" data-t="order">Beställ tavlan</button>
+      </div>
+    </div>
+  </div>
+</section>
+<div id="zoom" role="button" tabindex="0" hidden><div class="frame" id="zoomFrame"><div class="glass" id="zoomPrint"></div></div><span data-t="zoomClose">Tryck för att gå tillbaka</span></div>
+<dialog id="dlg" aria-labelledby="dlgT">
+  <h3 id="dlgT" data-t="dlgT">Din tavla är klar för kassan</h3>
+  <p id="dlgBody"></p>
+  <p class="hint" data-t="dlgNote">Det här är en prototyp. Kassan är inte inkopplad än, så ingen beställning skickas och inget dras.</p>
+  <button type="button" class="btn" id="dlgClose" data-t="dlgClose">Tillbaka till tavlan</button>
+</dialog>
+
+<section class="band" id="material"><div class="wrap mat">
+  <div>
+    <h2 data-t="matH">Gjord för att hänga länge</h2>
+    <p class="note" data-t="matNote">Materialvalen är ett förslag till sortiment och kan bytas mot din leverantörs.</p>
+  </div>
+  <dl>
+    <div><dt data-t="m1h">Arkivpapper, 230 g</dt><dd data-t="m1p">Matt, obestruket papper med pigmentbläck som håller svärtan i diagrammet i årtionden.</dd></div>
+    <div><dt data-t="m2h">Ram i massivt trä</dt><dd data-t="m2p">Ek, valnöt eller lackad svart och vit. Borstad mässing för den som vill ha en trofé.</dd></div>
+    <div><dt data-t="m3h">Klar att hänga</dt><dd data-t="m3p">Tavlan kommer monterad med upphängning på baksidan. Packa upp, slå i en spik.</dd></div>
+    <div><dt data-t="m4h">Trasig i frakten?</dt><dd data-t="m4p">Då trycker vi en ny och skickar den utan kostnad.</dd></div>
+  </dl>
+</div></section>
+
+<section class="wrap faq" id="fragor">
+  <h2 data-t="faqH">Vanliga frågor</h2>
+  <details><summary data-t="q1">Var hittar jag PGN för mitt parti?</summary><p data-t="a1">På Chess.com öppnar du partiet, trycker på Dela och väljer fliken PGN. På Lichess finns texten under Dela och exportera på partiets sida. Kopiera allt och klistra in i byggaren.</p></details>
+  <details><summary data-t="q2">Kan jag göra en tavla utan ett helt parti?</summary><p data-t="a2">Ja. Välj Ställ upp själv och dra pjäserna dit du vill ha dem, eller klistra in en FEN-sträng. Det passar för problem, studier och ställningar du bara minns hur de såg ut.</p></details>
+  <details><summary data-t="q3">Fungerar partier från andra sajter och appar?</summary><p data-t="a3">Alla som kan exportera PGN fungerar, till exempel ChessBase och de flesta schackappar. Innehåller filen flera partier används det första.</p></details>
+  <details><summary data-t="q4">Kan jag skriva något eget på tavlan?</summary><p data-t="a4">Rubrik och underrad är fria textfält. Skriv namnen, datumet, turneringen eller bara "Min första matt med två löpare".</p></details>
+</section>
