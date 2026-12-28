@@ -128,7 +128,7 @@ function header(p, lang) {
   <nav aria-label="${UI[lang].menu}">
     ${links}
     <details class="langsel">
-      <summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.400 5.800 12 3z"/></svg>${UI[lang].language}: ${LANG_NAME[lang]}</summary>
+      <summary aria-label="${UI[lang].language}: ${LANG_NAME[lang]}" title="${UI[lang].language}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.400 5.800 12 3z"/></svg></summary>
       <div>
         ${LANGS.map((l) => `<a href="${b}${urlPath(has(p, l) ? p : byId.home, l)}" hreflang="${HTML_LANG[l] || l}" lang="${HTML_LANG[l] || l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_NAME[l]}</a>`).join('\n        ')}
       </div>
@@ -263,8 +263,8 @@ for (const p of ALL) for (const lang of langsOf(p)) {
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   n++;
 }
-// Rot: skicka vidare till rätt språk, med länkar för den som har skript avstängt.
-fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chessframe</title><meta name="robots" content="noindex"><link rel="alternate" hreflang="sv" href="${SITE.url}/sv/"><link rel="alternate" hreflang="en" href="${SITE.url}/en/"><script>location.replace(({sv:'sv',de:'de',nb:'no',no:'no',nn:'no',da:'da'}[(navigator.language||'').slice(0,2).toLowerCase()]||'en')+'/')</script></head><body><p><a href="sv/">Chessframe på svenska</a> · <a href="en/">Chessframe in English</a></p></body></html>`);
+// Rot: engelska är förvalt. Övriga språk väljs med jordgloben i sidhuvudet.
+fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chessframe</title><meta name="robots" content="noindex"><link rel="alternate" hreflang="sv" href="${SITE.url}/sv/"><link rel="alternate" hreflang="en" href="${SITE.url}/en/"><meta http-equiv="refresh" content="0;url=en/"><script>location.replace('en/')</script></head><body><p><a href="sv/">Chessframe på svenska</a> · <a href="en/">Chessframe in English</a></p></body></html>`);
 fs.writeFileSync(path.join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Chessframe</title><meta name="robots" content="noindex"></head><body style="font-family:sans-serif;padding:40px"><h1>Sidan finns inte / Page not found</h1><p><a href="${SITE.url}/sv/">Chessframe på svenska</a> · <a href="${SITE.url}/en/">Chessframe in English</a></p></body></html>`);
 const sm = ALL.flatMap((p) => langsOf(p).map((l) => `<url><loc>${abs(p, l)}</loc>${langsOf(p).map((a) => `<xhtml:link rel="alternate" hreflang="${HTML_LANG[a] || a}" href="${abs(p, a)}"/>`).join('')}</url>`)).join('\n');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);

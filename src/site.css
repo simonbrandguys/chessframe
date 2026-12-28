@@ -359,3 +359,7 @@ input[type=range],.chk input{accent-color:var(--ink)}
 .art a:not(.btn):not(.cardlink){color:var(--ink);text-decoration-color:rgba(30,24,20,.35)}
 .art a:not(.btn):not(.cardlink):hover{text-decoration-color:var(--ink)}
 .tray button[aria-pressed="true"]{background:#EDE7DD;box-shadow:0 0 0 2px var(--ink) inset}
+
+/* Språkväljaren är bara en liten rund knapp med en jordglob. */
+.langsel summary{width:40px;height:40px;padding:0;justify-content:center;gap:0}
+.langsel summary::after{display:none}
