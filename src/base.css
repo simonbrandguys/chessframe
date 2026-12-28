@@ -8,7 +8,7 @@ p{margin:0}a{color:inherit}.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
 button,input,textarea,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--felt);outline-offset:3px}
 .btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:13px 24px;border-radius:2px;font-weight:600;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--felt);border-color:var(--felt)}.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink)}.btn.ghost:hover{background:var(--paper)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px;flex-wrap:wrap}
 .logo{font:600 30px/1 var(--display);text-decoration:none;display:flex;align-items:center;gap:10px}
@@ -62,7 +62,7 @@ textarea,input[type=text]{width:100%;border:1px solid var(--line);background:#ff
 textarea{min-height:120px;resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;line-height:1.45}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sm{border:1px solid var(--ink);background:transparent;padding:8px 13px;border-radius:2px;cursor:pointer;font-size:14px;font-weight:500}
-.sm:hover{background:var(--wall)}.sm.solid{background:var(--ink);color:var(--paper)}.sm.solid:hover{background:var(--felt);border-color:var(--felt)}
+.sm:hover{background:var(--wall)}.sm.solid{background:var(--ink);color:var(--paper)}
 .sm:disabled{opacity:.4;cursor:default}
 .msg{font-size:14px;color:var(--muted)}.msg.err{color:var(--err);font-weight:500}
 .hint{font-size:14px;color:var(--muted)}

@@ -1,6 +1,7 @@
 // Chessframe: bygger hela sajten till dist/ som statisk HTML. Kör: node build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { SITE, NAV, UI } from './src/site.mjs';
 import { PAGES } from './src/pages.mjs';
@@ -21,6 +22,8 @@ const langsOf = (p) => (p.type === 'home' ? LANGS : FULL);
 const has = (p, lang) => langsOf(p).includes(lang);
 const OUT = 'dist';
 const esc = CF.esc;
+// V ändras när stilmallar eller skript ändras och läggs på adresserna, så att ingen sitter kvar med en gammal version i webbläsarens cache.
+const V = createHash('sha1').update(['src/fonts.css', 'src/base.css', 'src/site.css', ...fs.readdirSync('public/assets').filter((f) => f.endsWith('.js')).map((f) => 'public/assets/' + f)].map((f) => fs.readFileSync(f)).join('')).digest('hex').slice(0, 8);
 // NOINDEX=1 döljer hela sajten för sökmotorer. Används av förhandsversionen.
 const NOINDEX = process.env.NOINDEX === '1';
 
@@ -112,7 +115,7 @@ ${alts}
 <link rel="preload" href="${base(p, lang)}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${base(p, lang)}assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${base(p, lang)}assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="${base(p, lang)}assets/site.css">
+<link rel="stylesheet" href="${base(p, lang)}assets/site.css?v=${V}">
 <script>document.documentElement.classList.add('js')</script>
 ${ld}
 </head>`;
@@ -193,7 +196,7 @@ function renderArticle(p, lang) {
   let body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>` + fig + p.body[lang];
   if (p.children) body += cardsHtml(p.children, p, lang);
   if (p.faq) body += faqHtml(p.faq[lang], lang);
-  return head(p, lang, p.title[lang], p.desc[lang], ld) + `<body>\n${fig ? PIECE_DEFS + '\n' : ''}${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art${p.wide ? ' wide' : ''}">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js"></script>\n</body></html>`;
+  return head(p, lang, p.title[lang], p.desc[lang], ld) + `<body>\n${fig ? PIECE_DEFS + '\n' : ''}${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art${p.wide ? ' wide' : ''}">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js?v=${V}"></script>\n</body></html>`;
 }
 function renderGame(p, lang) {
   const g = p.game, tx = GAME_TEXT[g.id], d = gameData(g, lang), sv = lang === 'sv', u = UI[lang];
@@ -214,20 +217,20 @@ function renderGame(p, lang) {
 <p>${u.movesNote}</p>
 <h2>${u.moreGames}</h2>` + cardsHtml(gamePages.filter((x) => x.id !== p.id).slice(0, 4).map((x) => x.id), p, lang);
   return head(p, lang, title, `${g.w} – ${black}, ${g.site} ${year}. ${tx.lead[lang]}`, [breadcrumbLd(p, lang)]) +
-    `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js"></script>\n</body></html>`;
+    `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js?v=${V}"></script>\n</body></html>`;
 }
 function renderGamesIndex(p, lang) {
   const b = base(p, lang);
   const cards = gamePages.map((x) => { const g = x.game, d = gameData(g, lang), ply = GAME_TEXT[g.id].ply; return `<a class="cardlink gamecard" href="${b}${urlPath(x, lang)}">${smallBoard(d.pos[ply], d.ft[ply - 1])}<b>${g[lang]}</b><span>${g.w} – ${(lang === 'en' && g.ben) || g.b}, ${g.date.slice(0, 4)}</span></a>`; }).join('');
   const body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>${p.body[lang]}<div class="cards">${cards}</div>`;
   return head(p, lang, p.title[lang], p.desc[lang], [breadcrumbLd(p, lang)]) +
-    `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js"></script>\n</body></html>`;
+    `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js?v=${V}"></script>\n</body></html>`;
 }
 function renderTool(p, lang) {
   const b = base(p, lang), u = UI[lang];
   const tool = fs.readFileSync('src/tool.html', 'utf8').replace(/\{\{u\.(\w+)\}\}/g, (_, k) => { if (!(k in u)) throw new Error('Saknar UI-text ' + k); return u[k]; }).replace('{{placeholder}}', p.placeholder[lang]).replace('{{sample}}', esc(p.sample));
   const body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>${tool}${p.body[lang]}` + faqHtml(p.faq[lang], lang);
-  const scripts = ['chess.js', 'board.js', 'tool.js', 'reveal.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');
+  const scripts = ['chess.js', 'board.js', 'tool.js', 'reveal.js'].map((s) => `<script src="${b}assets/${s}?v=${V}"></script>`).join('\n');
   return head(p, lang, p.title[lang], p.desc[lang], [breadcrumbLd(p, lang), faqLd(p.faq[lang], lang)]) +
     `<body>\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n${scripts}\n</body></html>`;
 }
@@ -241,7 +244,7 @@ function renderHome(p, lang) {
   home = home.replace('<!--ROOMFIG-->', `<figure class="roomfig">${roomPrint(kas, lang, GAME_TEXT.kasparov.ply, 50, 70)}<figcaption>${UI[lang].roomFig}</figcaption></figure>`);
   home += explore; // allt som inte är byggaren ligger efter den
   const faq = [1, 2, 3, 4].map((i) => [t['q' + i], t['a' + i]]);
-  const scripts = ['chess.js', 'board.js', 'i18n.js', 'i18n-more.js', 'games.js', 'builder.js', 'reveal.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');
+  const scripts = ['chess.js', 'board.js', 'i18n.js', 'i18n-more.js', 'games.js', 'builder.js', 'reveal.js'].map((s) => `<script src="${b}assets/${s}?v=${V}"></script>`).join('\n');
   return head(p, lang, p.title[lang], p.desc[lang], [orgLd(), faqLd(faq, lang)]) + `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n<main>${home}</main>\n${footer(p, lang)}\n${scripts}\n</body></html>`;
 }
 
