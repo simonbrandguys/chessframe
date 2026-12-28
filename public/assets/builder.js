@@ -11,7 +11,7 @@ var FRAMES={svart:{c:'#1b1b1b',p:0},ek:{c:'#C6A476',p:0},valnot:{c:'#4E3221',p:1
 var FULLSET=595;
 var BSIZES={b40:{n:'40 × 40 cm',p:2495},b55:{n:'55 × 55 cm',p:3495}},WOODS=CF.WOODS;
 var START=CF.START,THEMES=CF.THEMES,PSETS=CF.PSETS,fenToArr=CF.fenToArr;
-var state={lang:LANG,mode:'pgn',pgn:'',demo:'opera',ply:-1,board:null,title:'',sub:'',tEdited:false,size:'m',frame:'svart',theme:'filt',pset:'cburnett',moves:true,hl:true,coords:true,flip:false,sv:null,elo:false,eloW:'',eloB:'',product:'print',wood:'lonn',bsize:'b40',view:'front',fullSet:false};
+var state={lang:LANG,mode:'pgn',pgn:'',demo:'opera',ply:-1,board:null,title:'',sub:'',tEdited:false,size:'s',frame:'svart',theme:'filt',pset:'cburnett',moves:true,hl:true,coords:true,flip:false,sv:null,elo:false,eloW:'',eloB:'',product:'print',wood:'lonn',bsize:'b40',view:'front',fullSet:false};
 var game=null,uid=0,urls={},sel=null,drag=null;
 
 function t(k,v){var s=T[state.lang][k];if(v)Object.keys(v).forEach(function(x){s=s.replace('{'+x+'}',v[x])});return s}
@@ -116,7 +116,7 @@ function render(){
   $('posFromGame').disabled=!game;
   $('sum').innerHTML='<dt>'+t('sPrint',{s:SIZES[state.size].n})+'</dt><dd>'+kr(SIZES[state.size].p)+'</dd><dt>'+t('sFrame',{f:fname()})+'</dt><dd>'+(FRAMES[state.frame].p?'+ '+kr(FRAMES[state.frame].p):t('incl'))+'</dd><dt>'+t('ship')+'</dt><dd>'+t('incl')+'</dd><dt class="tot">'+t('total')+'</dt><dd class="tot">'+kr(price())+'</dd>';
   if(bd)$('sum').innerHTML='<dt>'+t('sBoard',{s:BSIZES[state.bsize].n})+'</dt><dd>'+kr(BSIZES[state.bsize].p)+'</dd><dt>'+t('sPieces')+'</dt><dd>'+t('incl')+'</dd>'+(state.fullSet?'<dt>'+t('sFull')+'</dt><dd>+ '+kr(FULLSET)+'</dd>':'')+'<dt>'+t('ship')+'</dt><dd>'+t('incl')+'</dd><dt class="tot">'+t('total')+'</dt><dd class="tot">'+kr(price())+'</dd>';
-  try{localStorage.setItem('cf-state-v1',JSON.stringify(state))}catch(e){}
+  try{localStorage.setItem('cf-state-v2',JSON.stringify(state))}catch(e){}
 }
 function buildOpts(){
   function mk(id,name,keys,html){$(id).innerHTML=keys.map(function(k){return'<label class="opt"><input type="radio" name="'+name+'" id="'+name+'-'+k+'" value="'+k+'"'+(state[name]===k?' checked':'')+'><span>'+html(k)+'</span></label>'}).join('')}
@@ -278,7 +278,7 @@ function start(saved){
 }
 /* Start: återställ senaste utkastet, och ta emot en ställning från en länk (?fen=) eller från gratisverktyget. */
 var saved=null,handoff=null;
-try{saved=JSON.parse(localStorage.getItem('cf-state-v1'))}catch(e){}
+try{saved=JSON.parse(localStorage.getItem('cf-state-v2'))}catch(e){}
 try{handoff=sessionStorage.getItem('cf-handoff');sessionStorage.removeItem('cf-handoff')}catch(e){}
 start(saved&&saved.mode?saved:null);
 var qf=new URLSearchParams(location.search).get('fen');
