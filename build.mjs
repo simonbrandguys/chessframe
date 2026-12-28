@@ -102,9 +102,8 @@ ${alts}
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${abs(p, lang)}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="${base(p, lang)}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${base(p, lang)}assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${base(p, lang)}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${base(p, lang)}assets/site.css">
 ${ld}
@@ -244,7 +243,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.cpSync('public', OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'assets/games.js'), '/* Genereras från src/games.json av build.mjs. */\nvar CF_GAMES=' + JSON.stringify(GAMES) + ';\n');
 fs.writeFileSync('public/assets/games.js', '/* Genereras från src/games.json av build.mjs. */\nvar CF_GAMES=' + JSON.stringify(GAMES) + ';\n');
-fs.writeFileSync(path.join(OUT, 'assets/site.css'), fs.readFileSync('src/base.css', 'utf8') + fs.readFileSync('src/site.css', 'utf8'));
+fs.writeFileSync(path.join(OUT, 'assets/site.css'), fs.readFileSync('src/fonts.css', 'utf8') + fs.readFileSync('src/base.css', 'utf8') + fs.readFileSync('src/site.css', 'utf8'));
 const render = { home: renderHome, article: renderArticle, game: renderGame, games: renderGamesIndex, tool: renderTool };
 let n = 0;
 for (const p of ALL) for (const lang of LANGS) {

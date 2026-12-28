@@ -36,7 +36,8 @@ under Settings → Pages → Source: GitHub Actions.
 | `src/games.json` | Dragen i de kända partierna |
 | `src/games-text.mjs` | Texterna till de kända partierna och vilket drag tavlan visar |
 | `src/home.html` | Startsidans innehåll och byggarens HTML |
-| `src/base.css`, `src/site.css` | Stilmallar, slås ihop till `assets/site.css` |
+| `src/fonts.css`, `src/base.css`, `src/site.css` | Stilmallar, slås ihop till `assets/site.css` |
+| `public/assets/fonts/` | Typsnitten Inter, Inter Tight och Newsreader (SIL Open Font License), så att inget laddas från Google |
 | `public/assets/board.js` | Delad brädlogik: FEN, PGN, diagram och tryck som SVG |
 | `public/assets/builder.js` | Byggaren på startsidan |
 | `public/assets/tool.js` | Gratisverktyget PGN/FEN till bild |

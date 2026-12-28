@@ -121,7 +121,7 @@
      m: {H, arr, hl, theme, flip, coords, title, sub, elo, moves, piece, fonts:{display,body}} */
   CF.printSvg = function (m) {
     var W = 300, H = m.H || 420, B = 196, x0 = 52, y0 = H * .115, INK = CF.INK, esc = CF.esc;
-    var fd = (m.fonts && m.fonts.display) || 'var(--display)', fb = (m.fonts && m.fonts.body) || 'var(--body)';
+    var fd = (m.fonts && m.fonts.display) || 'var(--print,var(--display))', fb = (m.fonts && m.fonts.body) || 'var(--body)';
     var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '"><rect width="' + W + '" height="' + H + '" fill="#FAFAF7"/>';
     out += CF.boardSvg(m.arr, x0, y0, B, { theme: m.theme, flip: m.flip, coords: m.coords, hl: m.hl, piece: m.piece, font: fb });
     var y = y0 + B + 36, ti = m.title || '', fs = Math.min(18, 500 / Math.max(ti.length, 1));
