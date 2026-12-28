@@ -5,7 +5,7 @@
 
   add('de', {
     h1: 'Rahme deine Schachpartie.',
-    heroSub: 'Füge eine Partie ein oder baue eine Stellung auf, wähle die Gestaltung und erhalte sie als gerahmten Druck oder magnetisches Holzbrett.',
+    heroSub: 'Das Matt, an das du immer noch denkst. Der Sieg gegen den Gegner, den du nie zu schlagen glaubtest. Wähle den Moment, und wir machen daraus einen gerahmten Druck oder ein Holzbrett für deine Wand.',
     howH: 'Von der Partie an die Wand in drei Schritten',
     s1h: 'Partie laden', s1p: 'Kopiere die PGN von Chess.com, Lichess oder einer anderen Schachseite und füge sie ein. Oder ziehe die Figuren an ihren Platz und baue die Stellung selbst auf.',
     s2h: 'Den Moment wählen', s2p: 'Gehe Zug für Zug zu der Stellung, an die du dich erinnern möchtest. Das Schlussmatt, das entscheidende Opfer oder der Zug, bevor dein Gegner aufgab.',
@@ -52,7 +52,7 @@
 
   add('no', {
     h1: 'Ram inn sjakkpartiet ditt.',
-    heroSub: 'Lim inn et parti eller sett opp en stilling, velg utforming og få det hjem som innrammet trykk eller magnetisk trebrett.',
+    heroSub: 'Matten du fortsatt tenker på. Seieren mot spilleren du aldri trodde du skulle slå. Velg øyeblikket, så gjør vi det til et innrammet trykk eller et trebrett for veggen din.',
     howH: 'Fra parti til vegg i tre steg',
     s1h: 'Les inn partiet', s1p: 'Kopier PGN fra Chess.com, Lichess eller et annet sjakknettsted og lim den inn. Eller dra brikkene på plass og bygg stillingen selv.',
     s2h: 'Velg øyeblikket', s2p: 'Bla trekk for trekk til stillingen du vil huske. Sluttmatten, offeret som avgjorde, eller trekket før motstanderen ga opp.',
@@ -99,7 +99,7 @@
 
   add('da', {
     h1: 'Indram dit skakparti.',
-    heroSub: 'Indsæt et parti eller stil en stilling op, vælg udformning og få det hjem som indrammet tryk eller magnetisk træbræt.',
+    heroSub: 'Matten, du stadig tænker på. Sejren over spilleren, du aldrig troede, du kunne slå. Vælg øjeblikket, så gør vi det til et indrammet tryk eller et træbræt til din væg.',
     howH: 'Fra parti til væg i tre trin',
     s1h: 'Indlæs partiet', s1p: 'Kopiér PGN fra Chess.com, Lichess eller en anden skakside og indsæt den. Eller træk brikkerne på plads og byg stillingen selv.',
     s2h: 'Vælg øjeblikket', s2p: 'Blad træk for træk til den stilling, du vil huske. Slutmatten, ofret der afgjorde det, eller trækket før modstanderen gav op.',
