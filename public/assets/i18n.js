@@ -43,7 +43,7 @@ dlgBody:'{t}, {s} i ram av {f}. Att betala: {p}.',yours:'Din tavla',myPos:'Min s
 opEvent:'Operapartiet',opBlack:'Hertig Karl & greve Isouard',pieceNames:{K:'kung',Q:'dam',R:'torn',B:'löpare',N:'springare',P:'bonde'}
 },en:{
 navHow:'How it works',navMat:'Materials',navFaq:'Questions',build:'Build your frame',
-h1:'Hang your best game on the wall.',lead:'Paste a game from Chess.com or Lichess, pick the move you want to remember, and get it printed, framed and delivered. The checkmate you never forget deserves a wall.',cta2:'See how it works',
+h1:'Frame your chess game.',lead:'Paste a game from Chess.com or Lichess, pick the move you want to remember, and get it printed, framed and delivered. The checkmate you never forget deserves a wall.',cta2:'See how it works',
 fine:'The frame on the right is yours. For now it shows the Opera Game, Paul Morphy in Paris 1858. Load a game of your own or pick a famous one in the builder.',
 howH:'From game to wall in three steps',s1h:'Load your game',s1p:'Copy the PGN from Chess.com, Lichess or any other chess site and paste it in. Or drag the pieces into place and set up the position yourself.',
 s2h:'Pick the moment',s2p:'Step through the game to the position you want to remember. The final mate, the sacrifice that decided it, or the move before your opponent resigned.',
