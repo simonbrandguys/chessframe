@@ -7,8 +7,9 @@ var LANG=document.documentElement.lang==='en'?'en':'sv',BASE=document.documentEl
 var OPERA_END='1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5';
 var SIZES={s:{n:'30 × 40 cm',h:400,p:695},m:{n:'50 × 70 cm',h:420,p:995},l:{n:'70 × 100 cm',h:428,p:1495}};
 var FRAMES={svart:{c:'#1b1b1b',p:0},ek:{c:'#C6A476',p:0},valnot:{c:'#4E3221',p:150},vit:{c:'#F4F4F0',p:0},massing:{c:'#B8964E',p:250}};
+var BSIZES={b40:{n:'40 × 46 cm',p:2495},b55:{n:'55 × 63 cm',p:3495}},WOODS=CF.WOODS;
 var START=CF.START,THEMES=CF.THEMES,PSETS=CF.PSETS,fenToArr=CF.fenToArr;
-var state={lang:LANG,mode:'pgn',pgn:'',demo:'opera',ply:-1,board:null,title:'',sub:'',tEdited:false,size:'m',frame:'svart',theme:'filt',pset:'cburnett',moves:true,hl:true,coords:true,flip:false,sv:null,elo:false,eloW:'',eloB:''};
+var state={lang:LANG,mode:'pgn',pgn:'',demo:'opera',ply:-1,board:null,title:'',sub:'',tEdited:false,size:'m',frame:'svart',theme:'filt',pset:'cburnett',moves:true,hl:true,coords:true,flip:false,sv:null,elo:false,eloW:'',eloB:'',product:'print',wood:'lonn',bsize:'b40'};
 var game=null,uid=0,urls={},sel=null,drag=null;
 
 function t(k,v){var s=T[state.lang][k];if(v)Object.keys(v).forEach(function(x){s=s.replace('{'+x+'}',v[x])});return s}
@@ -42,11 +43,12 @@ function current(){
   return{arr:game.pos[state.ply],hl:state.hl&&state.ply>0?game.ft[state.ply-1]:null};
 }
 function printSvg(){
+  if(state.product==='board'){var cb=current();return CF.wallBoardSvg({arr:cb.arr,flip:state.flip,coords:state.coords,wood:WOODS[state.wood]||WOODS.lonn,title:state.title,sub:state.sub,piece:piece})}
   var c=current(),el=[state.eloW,state.eloB].map(function(v){return String(v||'').trim()}).filter(Boolean);
   return CF.printSvg({H:SIZES[state.size].h,arr:c.arr,hl:c.hl,theme:state.theme,flip:state.flip,coords:state.coords,title:state.title,sub:state.sub,
     elo:state.elo&&el.length?el.join(' – '):'',moves:(state.mode==='pgn'&&game&&state.moves&&state.ply>0)?movesText(state.ply):'',piece:piece});
 }
-function price(){return SIZES[state.size].p+FRAMES[state.frame].p}
+function price(){return state.product==='board'?BSIZES[state.bsize].p:SIZES[state.size].p+FRAMES[state.frame].p}
 function kr(n){return state.lang==='sv'?n.toLocaleString('sv-SE')+' kr':n.toLocaleString('en-GB')+' SEK'}
 function fname(){return t('frames')[state.frame].toLowerCase()}
 function renderEditor(){
@@ -58,7 +60,13 @@ function renderEditor(){
 function render(){
   var svg=printSvg();$('print').innerHTML=svg;$('heroPrint').innerHTML=svg;$('zoomPrint').innerHTML=svg;
   $('frame').dataset.f=state.frame;$('heroFrame').dataset.f=state.frame;$('zoomFrame').dataset.f=state.frame;$('eloRow').hidden=!state.elo;
-  $('cap').textContent=t('cap',{s:SIZES[state.size].n,f:fname()});$('capPrice').textContent=kr(price());
+  var bd=state.product==='board';
+  $('cap').textContent=bd?t('capB',{s:BSIZES[state.bsize].n,w:t('woods')[state.wood].toLowerCase()}):t('cap',{s:SIZES[state.size].n,f:fname()});
+  ['frame','heroFrame','zoomFrame'].forEach(function(i){$(i).dataset.p=state.product});
+  ['sizeOpts','frameOpts','themeOpts'].forEach(function(i){$(i).parentNode.hidden=bd});
+  ['woodOpts','bsizeOpts'].forEach(function(i){$(i).parentNode.hidden=!bd});
+  ['oMoves','oHl','oElo'].forEach(function(i){$(i).parentNode.hidden=bd});
+  if(bd)$('eloRow').hidden=true;$('boardNote').hidden=!bd;$('capPrice').textContent=kr(price());
   var pg=state.mode==='pgn';
   $('pgnPane').hidden=!pg;$('posPane').hidden=pg;$('momentCard').hidden=!pg||!game;
   $('tabPgn').setAttribute('aria-selected',pg);$('tabPos').setAttribute('aria-selected',!pg);
@@ -68,6 +76,7 @@ function render(){
   if(!pg)renderEditor();
   $('posFromGame').disabled=!game;
   $('sum').innerHTML='<dt>'+t('sPrint',{s:SIZES[state.size].n})+'</dt><dd>'+kr(SIZES[state.size].p)+'</dd><dt>'+t('sFrame',{f:fname()})+'</dt><dd>'+(FRAMES[state.frame].p?'+ '+kr(FRAMES[state.frame].p):t('incl'))+'</dd><dt>'+t('ship')+'</dt><dd>'+t('incl')+'</dd><dt class="tot">'+t('total')+'</dt><dd class="tot">'+kr(price())+'</dd>';
+  if(bd)$('sum').innerHTML='<dt>'+t('sBoard',{s:BSIZES[state.bsize].n})+'</dt><dd>'+kr(BSIZES[state.bsize].p)+'</dd><dt>'+t('sPieces')+'</dt><dd>'+t('incl')+'</dd><dt>'+t('ship')+'</dt><dd>'+t('incl')+'</dd><dt class="tot">'+t('total')+'</dt><dd class="tot">'+kr(price())+'</dd>';
   try{localStorage.setItem('cf-state-v1',JSON.stringify(state))}catch(e){}
 }
 function buildOpts(){
@@ -75,6 +84,9 @@ function buildOpts(){
   mk('sizeOpts','size',Object.keys(SIZES),function(k){return SIZES[k].n+', '+kr(SIZES[k].p)});
   mk('frameOpts','frame',Object.keys(FRAMES),function(k){return'<i class="sw" style="background:'+FRAMES[k].c+'"></i>'+t('frames')[k]+(FRAMES[k].p?' + '+kr(FRAMES[k].p):'')});
   mk('themeOpts','theme',Object.keys(THEMES),function(k){return'<i class="sw two" style="--a:'+THEMES[k].l+';--b:'+(k==='bok'?'#9aa0a6':THEMES[k].d)+'"></i>'+t('themes')[k]});
+  mk('productOpts','product',['print','board'],function(k){return t(k==='print'?'prodPrint':'prodBoard')});
+  mk('woodOpts','wood',Object.keys(WOODS),function(k){return'<i class="sw two" style="--a:'+WOODS[k].l+';--b:'+WOODS[k].d+'"></i>'+t('woods')[k]});
+  mk('bsizeOpts','bsize',Object.keys(BSIZES),function(k){return BSIZES[k].n+', '+kr(BSIZES[k].p)});
   mk('psetOpts','pset',PSETS.map(function(p){return p[0]}),function(k){var n=PSETS.filter(function(p){return p[0]===k})[0][1];return'<img alt="" data-set="'+k+'"'+(urls[k]?' src="'+urls[k].wN+'"':'')+'>'+n});
 }
 function applyLang(){
@@ -146,6 +158,7 @@ function start(saved){
   state.lang=LANG;
   var q=new URLSearchParams(location.search),qg=q.get('game');
   if(qg&&GAMES.some(function(g){return g.id===qg})){state.demo=qg;state.mode='pgn';state.tEdited=false;state.ply=q.has('ply')?+q.get('ply'):-1}
+  if(q.get('product')==='board')state.product='board';if(!WOODS[state.wood])state.wood='lonn';if(!BSIZES[state.bsize])state.bsize='b40';
   if(!state.board||state.board.length!==64)state.board=fenToArr(START);
   if(!PSETS.some(function(p){return p[0]===state.pset}))state.pset='cburnett';
   if(state.demo===true||(!state.demo&&!state.pgn))state.demo='opera';if(state.demo)state.pgn=demoPgn(state.demo);
@@ -166,7 +179,7 @@ function start(saved){
   $('prev').onclick=function(){if(state.ply>0)state.ply--;render()};$('next').onclick=function(){if(state.ply<game.san.length)state.ply++;render()};
   $('title').oninput=function(e){state.title=e.target.value;state.tEdited=true;render()};$('sub').oninput=function(e){state.sub=e.target.value;state.tEdited=true;render()};
   [['oMoves','moves'],['oHl','hl'],['oCoords','coords'],['oFlip','flip'],['oSv','sv']].forEach(function(p){$(p[0]).onchange=function(e){state[p[1]]=e.target.checked;render()}});
-  ['size','frame','theme','pset'].forEach(function(n){$(n+'Opts').addEventListener('change',function(e){state[n]=e.target.value;
+  ['size','frame','theme','pset','product','wood','bsize'].forEach(function(n){$(n+'Opts').addEventListener('change',function(e){state[n]=e.target.value;
     if(n==='pset')loadSet(state.pset).then(function(){msg('psetMsg','');render()},function(){msg('psetMsg',t('ePieces'),true)});else render()})});
   $('editor').addEventListener('pointerdown',function(e){var i=sqAt(e);if(i>=0)onDown(i,state.board[i],e)});
   $('editor').addEventListener('keydown',function(e){var a=e.target.getAttribute&&e.target.getAttribute('data-i');if(a===null||a===undefined)return;var i=+a;
@@ -184,7 +197,7 @@ function start(saved){
   $('frame').onclick=function(){zoom(true)};$('zoom').onclick=function(){zoom(false)};
   $('frame').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();zoom(true)}};
   $('zoom').onkeydown=function(e){if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();zoom(false)}};
-  $('order').onclick=function(){$('dlgBody').textContent=t('dlgBody',{t:state.title||t('yours'),s:SIZES[state.size].n,f:fname(),p:kr(price())});
+  $('order').onclick=function(){$('dlgBody').textContent=state.product==='board'?t('dlgBodyB',{t:state.title||t('yours'),s:BSIZES[state.bsize].n,w:t('woods')[state.wood].toLowerCase(),p:kr(price())}):t('dlgBody',{t:state.title||t('yours'),s:SIZES[state.size].n,f:fname(),p:kr(price())});
     var d=$('dlg');if(d.showModal)d.showModal();else d.setAttribute('open','')};
   $('dlgClose').onclick=function(){$('dlg').close()};
 }

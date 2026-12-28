@@ -123,7 +123,7 @@ function footer(p, lang) {
   const col = (title, ids) => `<div><b>${title}</b>${ids.map((id) => `<a href="${b}${urlPath(byId[id], lang)}">${byId[id].nav?.[lang] || byId[id].h1[lang]}</a>`).join('')}</div>`;
   return `<footer><div class="wrap">
   <div class="fcols">
-    ${col(u.fMake, ['home', 'moment-mate', 'moment-move', 'moment-position'])}
+    ${col(u.fMake, ['home', 'wall-board', 'moment-mate', 'moment-move', 'moment-position'])}
     ${col(u.fGift, ['gifts', 'gifts-xmas', 'gifts-coach', 'club'])}
     ${col(u.fLearn, ['games', 'guides', 'tool-pgn', 'tool-fen'])}
     ${col(u.fAbout, ['about', 'compare'])}
@@ -159,10 +159,16 @@ function renderArticle(p, lang) {
   const ld = [breadcrumbLd(p, lang)];
   if (p.faq) ld.push(faqLd(p.faq[lang], lang));
   if (p.id === 'about') ld.push(orgLd());
-  let body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>` + p.body[lang];
+  let fig = '';
+  if (p.figure === 'wallboard') {
+    // Operapartiets slutställning som väggbräde, ritad vid bygget så att sidan har en bild utan skript.
+    const g = GAMES[0], d = gameData(g, lang);
+    fig = `<figure class="figwall"><div class="frame" data-p="board"><div class="glass">${CF.wallBoardSvg({ arr: d.pos[d.pos.length - 1], coords: true, wood: CF.WOODS.lonn, title: `${g.w} – ${(lang === 'en' && g.ben) || g.b}`, sub: `${g[lang]}, ${g.site}, ${g.date.slice(0, 4)}`, piece: usePiece })}</div></div><figcaption>${UI[lang].wallFig}</figcaption></figure>`;
+  }
+  let body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>` + fig + p.body[lang];
   if (p.children) body += cardsHtml(p.children, p, lang);
   if (p.faq) body += faqHtml(p.faq[lang], lang);
-  return head(p, lang, p.title[lang], p.desc[lang], ld) + `<body>\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art${p.wide ? ' wide' : ''}">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n</body></html>`;
+  return head(p, lang, p.title[lang], p.desc[lang], ld) + `<body>\n${fig ? PIECE_DEFS + '\n' : ''}${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art${p.wide ? ' wide' : ''}">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n</body></html>`;
 }
 function renderGame(p, lang) {
   const g = p.game, tx = GAME_TEXT[g.id], d = gameData(g, lang), sv = lang === 'sv', u = UI[lang];
@@ -205,7 +211,7 @@ function renderHome(p, lang) {
   let home = fs.readFileSync('src/home.html', 'utf8');
   // Texterna i byggaren ligger i assets/i18n.js. Här skrivs de in i HTML:en så att sidan är läsbar utan skript.
   home = home.replace(/(<[^>]*\sdata-t="(\w+)"[^>]*>)([^<]*)/g, (m, open, key) => { if (!(key in t)) throw new Error('Saknar text ' + key); return open + esc(t[key]); });
-  const explore = `<section class="wrap explore"><h2>${UI[lang].explore}</h2>${cardsHtml(['moment-mate', 'games', 'gifts', 'tool-pgn', 'guides', 'club'], p, lang)}</section>\n`;
+  const explore = `<section class="wrap explore"><h2>${UI[lang].explore}</h2>${cardsHtml(['wall-board', 'moment-mate', 'games', 'gifts', 'tool-pgn', 'guides'], p, lang)}</section>\n`;
   home = home.replace('<section class="wrap studio"', explore + '<section class="wrap studio"');
   const faq = [1, 2, 3, 4].map((i) => [t['q' + i], t['a' + i]]);
   const scripts = ['chess.js', 'board.js', 'i18n.js', 'games.js', 'builder.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');

@@ -160,6 +160,80 @@ export const PAGES = [
 <p>Only need an image of the position for a blog or a club newsletter? [[tool-fen|FEN to image]] is free.</p>`),
   },
 
+  /* ---------- Magnetiskt väggbräde ---------- */
+  {
+    id: 'wall-board', type: 'article', figure: 'wallboard', path: P('magnetiskt-vaggschack', 'magnetic-wall-chess-board'),
+    nav: P('Magnetiskt väggbräde', 'Magnetic wall board'),
+    card: P('Ett riktigt träbräde för väggen, uppställt i din ställning.', 'A real wooden board for the wall, set up in your position.'),
+    h1: P('Magnetiskt schackbräde för väggen', 'A magnetic chess board for the wall'),
+    title: P('Magnetiskt schackbräde för väggen, uppställt i ditt parti | Chessframe', 'Magnetic wall chess board, set up in your game | Chessframe'),
+    desc: P('Ett klassiskt schackbräde i trä att hänga på väggen, med platta magnetpjäser uppställda i ställningen du vill minnas. Alla 32 pjäser ingår.',
+      'A classic wooden chess board to hang on the wall, with flat magnetic pieces set up in the position you want to remember. All 32 pieces included.'),
+    lead: P('Ett klassiskt schackbräde i trä som hänger på väggen. Pjäserna är platta och magnetiska, och brädet kommer uppställt i ställningen från ditt parti.',
+      'A classic wooden chess board that hangs on the wall. The pieces are flat and magnetic, and the board arrives set up in the position from your game.'),
+    body: P(`
+<h2>Så fungerar det</h2>
+<ul>
+  <li><b>Trä, inte tryck.</b> Rutorna är i två träslag och brädet har en massiv ram.</li>
+  <li><b>Platta magnetpjäser.</b> Varje pjäs är en tunn träbricka med klassisk pjäsbild och magnet på baksidan. Den sitter kvar där du sätter den.</li>
+  <li><b>Uppställt i din ställning.</b> Du väljer parti och drag i byggaren, precis som för en tryckt tavla. Vi packar brädet med en bild av ställningen så att du sätter upp pjäserna rätt på ett par minuter.</li>
+  <li><b>Alla 32 pjäser följer med.</b> Pjäserna som är slagna i din ställning ligger i en påse. Du kan bygga om brädet till ett annat parti när du vill.</li>
+  <li><b>Mässingsskylt.</b> Spelarnas namn, plats och datum graveras på en skylt under brädet.</li>
+</ul>
+{{cta|Se ditt parti som träbräde|Bygg ditt bräde|product=board}}
+<h2>Storlekar och träslag</h2>
+<div class="tblwrap"><table>
+<thead><tr><th>Storlek</th><th>Rutor</th><th>Passar</th><th>Pris</th></tr></thead>
+<tbody>
+<tr><td>40 × 46 cm</td><td>cirka 4 cm</td><td>Arbetsrum, hall, ovanför ett skrivbord</td><td>2 495 kr</td></tr>
+<tr><td>55 × 63 cm</td><td>cirka 6 cm</td><td>Vardagsrum, klubblokal</td><td>3 495 kr</td></tr>
+</tbody></table></div>
+<p>Brädet finns i lönn och valnöt, ljus och mörk ek, eller lönn och svartbetsat trä. Pjäsdesignen väljer du bland samma uppsättningar som för trycken.</p>
+<h2>Tavla eller bräde?</h2>
+<p>Den [[moment-mate|tryckta tavlan]] är ett fruset ögonblick: brädet, draglistan och spelarnas rating på ett ark, i ram. Träbrädet är en möbel. Det har inga drag tryckta, men det går att ta på, bygga om och spela på. Många använder det för ett långsamt parti på väggen, ett drag om dagen.</p>
+<h2>Bra att veta</h2>
+<ul>
+  <li>Pjäserna innehåller små magneter. Brädet ska hänga utom räckhåll för små barn.</li>
+  <li>Brädet hängs på två skruvar. Upphängning sitter monterad på baksidan.</li>
+  <li>Trä är ett levande material, så ådring och färgton skiljer sig något från förhandsvisningen.</li>
+</ul>`,
+    `
+<h2>How it works</h2>
+<ul>
+  <li><b>Wood, not print.</b> The squares are in two kinds of wood and the board has a solid frame.</li>
+  <li><b>Flat magnetic pieces.</b> Each piece is a thin wooden disc with a classic piece figure and a magnet on the back. It stays where you put it.</li>
+  <li><b>Set up in your position.</b> You pick the game and the move in the builder, just as for a print. We pack the board with a picture of the position so you can place the pieces correctly in a couple of minutes.</li>
+  <li><b>All 32 pieces are included.</b> The pieces that are captured in your position come in a pouch. You can rebuild the board to another game whenever you like.</li>
+  <li><b>Brass plaque.</b> The players' names, place and date are engraved on a plaque below the board.</li>
+</ul>
+{{cta|See your game as a wooden board|Build your board|product=board}}
+<h2>Sizes and woods</h2>
+<div class="tblwrap"><table>
+<thead><tr><th>Size</th><th>Squares</th><th>Suits</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td>40 × 46 cm (about 16 × 18 in)</td><td>about 4 cm</td><td>A study, a hallway, above a desk</td><td>2,495 SEK</td></tr>
+<tr><td>55 × 63 cm (about 22 × 25 in)</td><td>about 6 cm</td><td>A living room, a club room</td><td>3,495 SEK</td></tr>
+</tbody></table></div>
+<p>The board comes in maple and walnut, light and dark oak, or maple and ebonised wood. You choose the piece design from the same sets as for the prints.</p>
+<h2>Print or board?</h2>
+<p>The [[moment-mate|framed print]] is a frozen moment: the board, the move list and the players' ratings on one sheet, in a frame. The wooden board is a piece of furniture. It has no moves printed on it, but you can touch it, rebuild it and play on it. Many people use it for a slow game on the wall, one move a day.</p>
+<h2>Good to know</h2>
+<ul>
+  <li>The pieces contain small magnets. Hang the board out of reach of small children.</li>
+  <li>The board hangs on two screws. The hanger is fitted on the back.</li>
+  <li>Wood is a natural material, so grain and tone differ slightly from the preview.</li>
+</ul>`),
+    faq: P([
+      ['Sitter pjäserna kvar om någon stöter till brädet?', 'Ja. Magneterna håller pjäserna på plats på en hängande yta, och de flyttas bara när du lyfter dem.'],
+      ['Kan jag spela på brädet?', 'Ja. Alla 32 pjäser följer med, så brädet fungerar för ett helt parti. Det passar bäst för långsamma partier, till exempel ett drag om dagen.'],
+      ['Kan jag byta ställning senare?', 'Ja. Flytta pjäserna till en ny ställning när du vill. Skylten under brädet är graverad för partiet du beställde.'],
+    ], [
+      ['Do the pieces stay put if someone bumps the board?', 'Yes. The magnets hold the pieces in place on a hanging surface, and they only move when you lift them.'],
+      ['Can I play on the board?', 'Yes. All 32 pieces are included, so the board works for a whole game. It suits slow games best, for example one move a day.'],
+      ['Can I change the position later?', 'Yes. Move the pieces to a new position whenever you like. The plaque below the board is engraved for the game you ordered.'],
+    ]),
+  },
+
   /* ---------- Presenter ---------- */
   {
     id: 'gifts', type: 'article', path: P('present-till-schackspelare', 'gifts-for-chess-players'),

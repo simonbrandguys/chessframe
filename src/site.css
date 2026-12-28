@@ -53,3 +53,11 @@
 .fcols a{color:var(--muted);text-decoration:none}
 .fcols a:hover{color:var(--ink);text-decoration:underline}
 @media(max-width:820px){.gamegrid,.tool{grid-template-columns:1fr;gap:28px}.gamegrid .dia{max-width:340px}}
+
+/* Väggbrädet har sin egen träram, så tryckets ram och glas stängs av. */
+[hidden]{display:none!important}
+.frame[data-p="board"]{padding:0;background:none}
+.frame[data-p="board"] .glass{box-shadow:none;background:none}
+.figwall{max-width:460px;margin:36px 0 8px}
+.figwall .frame{box-shadow:0 30px 40px -18px rgba(23,33,43,.45),0 6px 10px -4px rgba(23,33,43,.3)}
+.figwall figcaption{font-size:14.5px;color:var(--muted);margin-top:18px}

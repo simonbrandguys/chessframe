@@ -65,6 +65,8 @@ läggs upp publikt:
 - [ ] **Priser, material, leveranstid och offertvillkor** är exempel. De står
       i `src/site.mjs` (`from`), `public/assets/builder.js` (`SIZES`,
       `FRAMES`), `public/assets/i18n.js` och i texterna i `src/`.
+- [ ] **Det magnetiska träbrädet** är en produktidé utan tillverkare. Mått,
+      träslag, pris och allt på sidan `magnetiskt-vaggschack` är antaganden.
 - [ ] **Product- och Offer-data** saknas medvetet i den strukturerade datan
       tills priserna är riktiga.
 - [ ] **Pjäslicenserna**, se `public/assets/pieces/NOTICE.md`.
