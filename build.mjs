@@ -154,17 +154,26 @@ function cardsHtml(ids, p, lang) {
   return '<div class="cards">' + ids.map((id) => { const x = byId[id]; return `<a class="cardlink" href="${b}${urlPath(x, lang)}"><b>${x.nav?.[lang] || titleOf(x, lang)}</b><span>${x.card?.[lang] || x.desc?.[lang] || ''}</span></a>`; }).join('') + '</div>';
 }
 
+// Väggbrädet i tre vyer (framifrån, från sidan, på en vägg), ritat vid bygget med samma CSS som byggarens förhandsvisning.
+function wallFigures(lang) {
+  const g = GAMES[0], d = gameData(g, lang), arr = d.pos[d.pos.length - 1], u = UI[lang], wood = CF.WOODS.lonn;
+  const base = CF.wallBoardSvg({ arr, coords: true, wood, title: `${g.w} – ${(lang === 'en' && g.ben) || g.b}`, sub: `${g[lang]}, ${g.site}, ${g.date.slice(0, 4)}`, piece: usePiece });
+  const lift = CF.wallBoardSvg({ arr, piece: usePiece, piecesLayer: true });
+  const obj = (style) => `<div class="obj" data-p="board" style="--edge:${wood.fr};${style}"><div class="frame" data-p="board"><div class="glass">${base}</div></div><div class="lift a">${lift}</div><div class="lift b">${lift}</div><div class="lift c">${lift}</div><i class="edge r"></i><i class="edge l"></i><i class="edge t"></i><i class="edge b"></i></div>`;
+  const fig = (view, style, inner, cap) => `<figure><div class="scene" data-view="${view}"${style}><div class="room">${inner}</div></div><figcaption>${cap}</figcaption></figure>`;
+  return '<div class="figrow">' +
+    fig('front', '', obj('width:100%;--d:0px'), u.wallFig) +
+    fig('side', '', obj('--d:20px'), u.wallFigSide) +
+    fig('wall', ' style="--s:1.75"', '<div class="floor"></div><div class="sb"><i class="f"></i><i class="t"></i><i class="r"></i></div>' + obj('--w:55;--h:63;--d:5px'), u.wallFigWall) +
+    '</div>';
+}
+
 /* ---------- sidtyper ---------- */
 function renderArticle(p, lang) {
   const ld = [breadcrumbLd(p, lang)];
   if (p.faq) ld.push(faqLd(p.faq[lang], lang));
   if (p.id === 'about') ld.push(orgLd());
-  let fig = '';
-  if (p.figure === 'wallboard') {
-    // Operapartiets slutställning som väggbräde, ritad vid bygget så att sidan har en bild utan skript.
-    const g = GAMES[0], d = gameData(g, lang);
-    fig = `<figure class="figwall"><div class="frame" data-p="board"><div class="glass">${CF.wallBoardSvg({ arr: d.pos[d.pos.length - 1], coords: true, wood: CF.WOODS.lonn, title: `${g.w} – ${(lang === 'en' && g.ben) || g.b}`, sub: `${g[lang]}, ${g.site}, ${g.date.slice(0, 4)}`, piece: usePiece })}</div></div><figcaption>${UI[lang].wallFig}</figcaption></figure>`;
-  }
+  const fig = p.figure === 'wallboard' ? wallFigures(lang) : '';
   let body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>` + fig + p.body[lang];
   if (p.children) body += cardsHtml(p.children, p, lang);
   if (p.faq) body += faqHtml(p.faq[lang], lang);
@@ -212,7 +221,7 @@ function renderHome(p, lang) {
   // Texterna i byggaren ligger i assets/i18n.js. Här skrivs de in i HTML:en så att sidan är läsbar utan skript.
   home = home.replace(/(<[^>]*\sdata-t="(\w+)"[^>]*>)([^<]*)/g, (m, open, key) => { if (!(key in t)) throw new Error('Saknar text ' + key); return open + esc(t[key]); });
   const explore = `<section class="wrap explore"><h2>${UI[lang].explore}</h2>${cardsHtml(['wall-board', 'moment-mate', 'games', 'gifts', 'tool-pgn', 'guides'], p, lang)}</section>\n`;
-  home = home.replace('<section class="wrap studio"', explore + '<section class="wrap studio"');
+  home += explore; // allt som inte är byggaren ligger efter den
   const faq = [1, 2, 3, 4].map((i) => [t['q' + i], t['a' + i]]);
   const scripts = ['chess.js', 'board.js', 'i18n.js', 'games.js', 'builder.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');
   return head(p, lang, p.title[lang], p.desc[lang], [orgLd(), faqLd(faq, lang)]) + `<body>\n${header(p, lang)}\n<main>${home}</main>\n${footer(p, lang)}\n${scripts}\n</body></html>`;

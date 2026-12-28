@@ -148,6 +148,8 @@
     var W = 300, H = 346, B = 252, x0 = 24, y0 = 24, w = m.wood || CF.WOODS.lonn, id = 'w' + (++uid), esc = CF.esc;
     var fd = (m.fonts && m.fonts.display) || 'var(--display)', fb = (m.fonts && m.fonts.body) || 'var(--body)';
     var o = { colors: w, flip: m.flip, coords: m.coords, coordColor: w.ink, font: fb };
+    // Bara pjäserna, på genomskinlig botten: läggs i lager ovanpå brädet i 3D-vyerna.
+    if (m.piecesLayer) return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '">' + CF.boardSvg(m.arr, x0, y0, B, { flip: m.flip, piecesOnly: true, piece: m.piece }) + '</svg>';
     var out = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '"><defs>' +
       '<filter id="' + id + 'g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.006 0.32" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 .22  0 0 0 0 .13  0 0 0 0 .05  1.1 0 0 0 -.3"/></filter>' +
       '<linearGradient id="' + id + 'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2C580"/><stop offset=".5" stop-color="#B8964E"/><stop offset="1" stop-color="#D8BA72"/></linearGradient></defs>';

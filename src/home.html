@@ -1,32 +1,22 @@
-<section class="wrap hero">
-  <div>
-    <h1 data-t="h1">Häng upp ditt bästa parti.</h1>
-    <p class="lead" data-t="lead">Klistra in ett parti från Chess.com eller Lichess, välj draget du vill minnas och få det tryckt, inramat och hemskickat. Matten du aldrig glömmer förtjänar en vägg.</p>
-    <div class="cta">
-      <a class="btn" href="#bygg" data-t="build">Bygg din tavla</a>
-      <a class="btn ghost" href="#sa-funkar-det" data-t="cta2">Se hur det går till</a>
-    </div>
-    <p class="fine" data-t="fine">Tavlan till höger är din. Just nu visar den Operapartiet, Paul Morphy i Paris 1858, tills du läser in ett eget parti.</p>
-  </div>
-  <div class="hang"><a href="#bygg" aria-label="Chessframe"><div class="frame" id="heroFrame"><div class="glass" id="heroPrint"></div></div></a></div>
-</section>
-
-<section class="band" id="sa-funkar-det"><div class="wrap how">
-  <h2 data-t="howH">Från parti till vägg i tre steg</h2>
-  <ol class="steps">
-    <li><h3 data-t="s1h">Läs in partiet</h3><p data-t="s1p">Kopiera PGN från Chess.com, Lichess eller vilken schacksajt som helst och klistra in. Eller dra pjäserna på plats och bygg ställningen själv.</p></li>
-    <li><h3 data-t="s2h">Välj ögonblicket</h3><p data-t="s2p">Bläddra drag för drag till ställningen du vill minnas. Slutmatten, offret som avgjorde eller draget innan motståndaren gav upp.</p></li>
-    <li><h3 data-t="s3h">Välj ram och beställ</h3><p data-t="s3p">Storlek, ram, bräde och pjäser ändras direkt i förhandsvisningen. Det du ser är det som trycks.</p></li>
-  </ol>
-</div></section>
-
 <section class="wrap studio" id="bygg">
-  <h2 data-t="studioH">Bygg din tavla</h2>
-  <p data-t="studioP">Tavlan följer med medan du jobbar, så du ser varje ändring direkt. Inget konto behövs förrän du beställer.</p>
+  <h1 data-t="h1">Häng upp ditt bästa parti.</h1>
+  <p data-t="heroSub"></p>
   <div class="bench">
-    <figure class="stage">
-      <div class="frame" id="frame" role="button" tabindex="0"><div class="glass" id="print"></div></div>
-      <figcaption><b id="capPrice"></b><span id="cap"></span><small data-t="zoomHint">Tryck på tavlan för att förstora</small></figcaption>
+    <figure class="stage" id="stage">
+      <div class="scene" id="scene" data-view="front"><div class="room">
+        <div class="floor"></div><div class="sb"><i class="f"></i><i class="t"></i><i class="r"></i></div>
+        <div class="obj" id="obj">
+          <div class="frame" id="frame" role="button" tabindex="0"><div class="glass" id="print"></div></div>
+          <div class="lift a" id="lift1"></div><div class="lift b" id="lift2"></div><div class="lift c" id="lift3"></div>
+          <i class="edge r"></i><i class="edge l"></i><i class="edge t"></i><i class="edge b"></i>
+        </div>
+      </div></div>
+      <div class="tabs views" role="group">
+        <button type="button" id="vFront" aria-pressed="true" data-t="vFront">Framifrån</button>
+        <button type="button" id="vSide" aria-pressed="false" data-t="vSide">Från sidan</button>
+        <button type="button" id="vWall" aria-pressed="false" data-t="vWall">På väggen</button>
+      </div>
+      <figcaption><b id="capPrice"></b><span id="cap"></span><small id="zoomHint" data-t="zoomHint">Tryck på tavlan för att förstora</small></figcaption>
     </figure>
 
     <div class="panel">
@@ -112,13 +102,30 @@
     </div>
   </div>
 </section>
-<div id="zoom" role="button" tabindex="0" hidden><div class="frame" id="zoomFrame"><div class="glass" id="zoomPrint"></div></div><span data-t="zoomClose">Tryck för att gå tillbaka</span></div>
+
 <dialog id="dlg" aria-labelledby="dlgT">
   <h3 id="dlgT" data-t="dlgT">Din tavla är klar för kassan</h3>
   <p id="dlgBody"></p>
   <p class="hint" data-t="dlgNote">Det här är en prototyp. Kassan är inte inkopplad än, så ingen beställning skickas och inget dras.</p>
   <button type="button" class="btn" id="dlgClose" data-t="dlgClose">Tillbaka till tavlan</button>
 </dialog>
+
+<section class="band" id="sa-funkar-det"><div class="wrap how">
+  <h2 data-t="howH">Från parti till vägg i tre steg</h2>
+  <ol class="steps">
+    <li><h3 data-t="s1h">Läs in partiet</h3><p data-t="s1p">Kopiera PGN från Chess.com, Lichess eller vilken schacksajt som helst och klistra in. Eller dra pjäserna på plats och bygg ställningen själv.</p></li>
+    <li><h3 data-t="s2h">Välj ögonblicket</h3><p data-t="s2p">Bläddra drag för drag till ställningen du vill minnas. Slutmatten, offret som avgjorde eller draget innan motståndaren gav upp.</p></li>
+    <li><h3 data-t="s3h">Välj ram och beställ</h3><p data-t="s3p">Storlek, ram, bräde och pjäser ändras direkt i förhandsvisningen. Det du ser är det som trycks.</p></li>
+  </ol>
+</div></section>
+
+<section class="wrap faq" id="fragor">
+  <h2 data-t="faqH">Vanliga frågor</h2>
+  <details><summary data-t="q1">Var hittar jag PGN för mitt parti?</summary><p data-t="a1">På Chess.com öppnar du partiet, trycker på Dela och väljer fliken PGN. På Lichess finns texten under Dela och exportera på partiets sida. Kopiera allt och klistra in i byggaren.</p></details>
+  <details><summary data-t="q2">Kan jag göra en tavla utan ett helt parti?</summary><p data-t="a2">Ja. Välj Ställ upp själv och dra pjäserna dit du vill ha dem, eller klistra in en FEN-sträng. Det passar för problem, studier och ställningar du bara minns hur de såg ut.</p></details>
+  <details><summary data-t="q3">Fungerar partier från andra sajter och appar?</summary><p data-t="a3">Alla som kan exportera PGN fungerar, till exempel ChessBase och de flesta schackappar. Innehåller filen flera partier används det första.</p></details>
+  <details><summary data-t="q4">Kan jag skriva något eget på tavlan?</summary><p data-t="a4">Rubrik och underrad är fria textfält. Skriv namnen, datumet, turneringen eller bara "Min första matt med två löpare".</p></details>
+</section>
 
 <section class="band" id="material"><div class="wrap mat">
   <div>
@@ -132,11 +139,3 @@
     <div><dt data-t="m4h">Trasig i frakten?</dt><dd data-t="m4p">Då trycker vi en ny och skickar den utan kostnad.</dd></div>
   </dl>
 </div></section>
-
-<section class="wrap faq" id="fragor">
-  <h2 data-t="faqH">Vanliga frågor</h2>
-  <details><summary data-t="q1">Var hittar jag PGN för mitt parti?</summary><p data-t="a1">På Chess.com öppnar du partiet, trycker på Dela och väljer fliken PGN. På Lichess finns texten under Dela och exportera på partiets sida. Kopiera allt och klistra in i byggaren.</p></details>
-  <details><summary data-t="q2">Kan jag göra en tavla utan ett helt parti?</summary><p data-t="a2">Ja. Välj Ställ upp själv och dra pjäserna dit du vill ha dem, eller klistra in en FEN-sträng. Det passar för problem, studier och ställningar du bara minns hur de såg ut.</p></details>
-  <details><summary data-t="q3">Fungerar partier från andra sajter och appar?</summary><p data-t="a3">Alla som kan exportera PGN fungerar, till exempel ChessBase och de flesta schackappar. Innehåller filen flera partier används det första.</p></details>
-  <details><summary data-t="q4">Kan jag skriva något eget på tavlan?</summary><p data-t="a4">Rubrik och underrad är fria textfält. Skriv namnen, datumet, turneringen eller bara "Min första matt med två löpare".</p></details>
-</section>

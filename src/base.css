@@ -41,11 +41,12 @@ button,input,textarea,select{font:inherit;color:inherit}
 .steps h3{font:600 19px/1.25 var(--body);letter-spacing:0;margin-bottom:6px}
 .steps p{color:#35424D;font-size:16px}
 @media(max-width:760px){.steps{grid-template-columns:1fr;gap:28px}}
-.studio{padding-top:72px;padding-bottom:80px}
+.studio{padding-top:20px;padding-bottom:80px}
 .studio>p{max-width:38em;margin-top:14px;color:#2B3742}
 .bench{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;margin-top:40px;align-items:start}
 .stage{position:sticky;top:16px;z-index:5;margin:0;background:linear-gradient(180deg,var(--wall-2),var(--wall));border:1px solid var(--line);padding:36px 24px 20px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.stage .frame{width:min(100%,430px)}
+.stage .frame{width:100%}
+.stage .obj{width:min(100%,430px)}
 .stage figcaption{font-size:14.5px;color:var(--muted);text-align:center}
 .stage figcaption b{display:block;font:600 26px/1.1 var(--display);color:var(--ink)}
 .panel{display:flex;flex-direction:column;gap:18px;min-width:0}
@@ -98,12 +99,9 @@ input[type=range]{width:100%;accent-color:var(--felt)}
 .card .btn{align-self:flex-start}
 @media(max-width:900px){.bench{grid-template-columns:1fr;gap:20px}
   .stage{top:0;flex-direction:row;justify-content:center;gap:18px;padding:12px 16px;margin:0 -24px;border-left:0;border-right:0;box-shadow:0 8px 14px -10px rgba(23,33,43,.45)}
-  .stage .frame{width:min(36vw,160px);flex:none}.stage figcaption{text-align:left}}
+  .stage:not(.zoomed) .scene{width:min(36vw,160px);flex:none}.stage:not(.zoomed) .obj{width:100%}.stage:not(.zoomed) .views{display:none}.stage figcaption{text-align:left}}
 #frame{cursor:zoom-in}
 .stage figcaption small{display:block;font-size:13px;margin-top:4px}
-#zoom{position:fixed;inset:0;z-index:60;background:linear-gradient(180deg,var(--wall-2),var(--wall));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:20px;cursor:zoom-out;font-size:14.5px;color:var(--muted)}
-#zoom[hidden]{display:none}
-#zoom .frame{width:min(88vw,calc((100vh - 110px)*.68))}
 .elo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .elo[hidden]{display:none}
 dialog{border:1px solid var(--ink);border-radius:2px;padding:28px;max-width:440px;width:calc(100% - 32px);background:var(--paper);color:var(--ink)}
