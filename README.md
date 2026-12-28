@@ -4,6 +4,15 @@ Inramade tavlor av schackpartier. Det här repot innehåller hela sajten som
 statisk HTML på svenska och engelska: startsidan med byggaren, sidor per
 sökavsikt, kända partier, gratisverktyg och guider.
 
+## Språk
+
+Hela sajten finns på svenska och engelska. Startsidan med byggaren och kassan
+finns dessutom på tyska, norska och danska (`/de/`, `/no/`, `/da/`); därifrån
+leder sidfotens länkar till de engelska sidorna. Byggarens texter ligger i
+`public/assets/i18n.js` (sv, en) och `public/assets/i18n-more.js` (de, no, da).
+Översättningarna till tyska, norska och danska är inte granskade av någon med
+språket som modersmål.
+
 ## Kom igång
 
 Kräver Node 18 eller senare. Inga beroenden behöver installeras.

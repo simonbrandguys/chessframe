@@ -51,3 +51,19 @@ export const UI = {
     tStart: 'Starting position', tMoveOf: 'move {a} of {b}', tFen: 'Position from FEN', tExport: 'The image could not be created in this browser. Try SVG instead.',
   },
 };
+
+// Startsidan finns även på tyska, norska och danska. Texter som saknas här faller tillbaka på engelska.
+Object.assign(UI, {
+  de: { ...UI.en, menu: 'Menü', language: 'Sprache', build: 'Bild gestalten', from: 'ab 695 SEK',
+    fMake: 'Gestalten', fGift: 'Geschenke', fLearn: 'Partien und Werkzeuge', fAbout: 'Über Chessframe',
+    credits: 'Figurendesigns aus der offenen Lichess-Sammlung:', creditsSum: 'Figurendesigns und Lizenzen',
+    roomFig: 'Kasparow gegen Topalow 1999 in 50 × 70 cm im schwarzen Eichenrahmen.', enNote: 'Die folgenden Seiten gibt es bisher auf Englisch.' },
+  no: { ...UI.en, menu: 'Meny', language: 'Språk', build: 'Bygg bildet ditt', from: 'fra 695 SEK',
+    fMake: 'Lag et bilde', fGift: 'Gaver', fLearn: 'Partier og verktøy', fAbout: 'Om Chessframe',
+    credits: 'Brikkedesign fra Lichess sin åpne samling:', creditsSum: 'Brikkedesign og lisenser',
+    roomFig: 'Kasparov mot Topalov 1999 i 50 × 70 cm og svart eikeramme.', enNote: 'Sidene nedenfor finnes foreløpig på engelsk.' },
+  da: { ...UI.en, menu: 'Menu', language: 'Sprog', build: 'Byg dit billede', from: 'fra 695 SEK',
+    fMake: 'Lav et billede', fGift: 'Gaver', fLearn: 'Partier og værktøjer', fAbout: 'Om Chessframe',
+    credits: 'Brikdesign fra Lichess\' åbne samling:', creditsSum: 'Brikdesign og licenser',
+    roomFig: 'Kasparov mod Topalov 1999 i 50 × 70 cm og sort egeramme.', enNote: 'Siderne nedenfor findes indtil videre på engelsk.' },
+});

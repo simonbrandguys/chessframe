@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   var CF = {};
-  CF.INK = '#17212B';
+  CF.INK = '#1C1A19';
   CF.START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
   CF.THEMES = {
     filt: { l: '#ECE7D8', d: '#6F8F7B' },

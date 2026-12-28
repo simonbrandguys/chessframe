@@ -10,9 +10,15 @@ import { GAME_TEXT } from './src/games-text.mjs';
 const require = createRequire(import.meta.url);
 const CF = require('./public/assets/board.js');
 const T = require('./public/assets/i18n.js');
+require('./public/assets/i18n-more.js'); // lägger till de, no, da i T
 const { Chess } = require('./public/assets/chess.js');
 const GAMES = JSON.parse(fs.readFileSync('src/games.json', 'utf8'));
-const LANGS = ['sv', 'en'];
+// Hela sajten finns på svenska och engelska. Startsidan med byggaren finns dessutom på fler språk;
+// därifrån leder länkarna i sidfoten till de engelska sidorna.
+const FULL = ['sv', 'en'], HOME_ONLY = ['de', 'no', 'da'], LANGS = [...FULL, ...HOME_ONLY];
+const HTML_LANG = { no: 'nb' }, LANG_NAME = { sv: 'Svenska', en: 'English', de: 'Deutsch', no: 'Norsk', da: 'Dansk' };
+const langsOf = (p) => (p.type === 'home' ? LANGS : FULL);
+const has = (p, lang) => langsOf(p).includes(lang);
 const OUT = 'dist';
 const esc = CF.esc;
 // NOINDEX=1 döljer hela sajten för sökmotorer. Används av förhandsversionen.
@@ -26,7 +32,8 @@ const gamePages = GAMES.map((g) => ({
 }));
 const ALL = [...PAGES, ...GUIDES, ...gamePages];
 const byId = Object.fromEntries(ALL.map((p) => [p.id, p]));
-const urlPath = (p, lang) => lang + '/' + (p.path[lang] ? p.path[lang] + '/' : '');
+const urlPath = (p, lang) => { const l = has(p, lang) ? lang : 'en'; return l + '/' + (p.path[l] ? p.path[l] + '/' : ''); };
+const label = (p, lang) => (p.id === 'home' ? UI[lang].build : null) || p.nav?.[lang] || p.nav?.en || p.h1?.[lang] || p.h1?.en;
 const depth = (p, lang) => urlPath(p, lang).split('/').length - 1;
 const base = (p, lang) => '../'.repeat(depth(p, lang));
 const abs = (p, lang) => SITE.url + '/' + urlPath(p, lang);
@@ -52,7 +59,7 @@ function framedPrint(g, lang, ply) {
   const svg = CF.printSvg({
     H: 420, arr: d.pos[ply], hl: ply > 0 ? d.ft[ply - 1] : null, theme: 'filt', coords: true,
     title: `${g.w} – ${(lang === 'en' && g.ben) || g.b}`, sub: `${g[lang]}, ${g.site}, ${year}`,
-    moves: CF.movesText(d, ply, sv), piece: usePiece,
+    moves: CF.movesText(d, ply, lang !== 'en'), piece: usePiece,
   });
   return `<div class="frame"><div class="glass">${svg}</div></div>`;
 }
@@ -85,11 +92,11 @@ function crumbs(p, lang) {
   return chain;
 }
 function head(p, lang, title, desc, jsonld) {
-  const alts = LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${abs(p, l)}">`).join('\n') +
+  const alts = langsOf(p).map((l) => `<link rel="alternate" hreflang="${HTML_LANG[l] || l}" href="${abs(p, l)}">`).join('\n') +
     `\n<link rel="alternate" hreflang="x-default" href="${abs(p, 'en')}">`;
   const ld = jsonld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!DOCTYPE html>
-<html lang="${lang}" data-base="${base(p, lang)}"${SITE.leadEndpoint ? ` data-lead="${esc(SITE.leadEndpoint)}"` : ''}>
+<html lang="${HTML_LANG[lang] || lang}" data-lang="${lang}" data-base="${base(p, lang)}"${SITE.leadEndpoint ? ` data-lead="${esc(SITE.leadEndpoint)}"` : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -106,31 +113,31 @@ ${alts}
 <link rel="preload" href="${base(p, lang)}assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="${base(p, lang)}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${base(p, lang)}assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 ${ld}
 </head>`;
 }
 function header(p, lang) {
-  const b = base(p, lang), other = lang === 'sv' ? 'en' : 'sv';
+  const b = base(p, lang);
   const links = NAV.map((id) => `<a href="${b}${urlPath(byId[id], lang)}"${p.id === id || p.parent === id ? ' aria-current="page"' : ''}>${byId[id].nav[lang]}</a>`).join('\n    ');
-  return `<header class="wrap top">
+  return `<header class="topbar"><div class="wrap top">
   <a class="logo" href="${b}${lang}/"><i></i>Chessframe</a>
   <nav aria-label="${UI[lang].menu}">
     ${links}
     <details class="langsel">
-      <summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.400 5.800 12 3z"/></svg>${UI[lang].language}: ${lang === 'sv' ? 'Svenska' : 'English'}</summary>
+      <summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.400 5.800 12 3z"/></svg>${UI[lang].language}: ${LANG_NAME[lang]}</summary>
       <div>
-        <a href="${b}${urlPath(p, 'sv')}" hreflang="sv" lang="sv"${lang === 'sv' ? ' aria-current="true"' : ''}>Svenska</a>
-        <a href="${b}${urlPath(p, 'en')}" hreflang="en" lang="en"${lang === 'en' ? ' aria-current="true"' : ''}>English</a>
+        ${LANGS.map((l) => `<a href="${b}${urlPath(has(p, l) ? p : byId.home, l)}" hreflang="${HTML_LANG[l] || l}" lang="${HTML_LANG[l] || l}"${l === lang ? ' aria-current="true"' : ''}>${LANG_NAME[l]}</a>`).join('\n        ')}
       </div>
     </details>
     <a class="btn" href="${b}${lang}/#bygg">${UI[lang].build}</a>
   </nav>
-</header>`;
+</div></header>`;
 }
 function footer(p, lang) {
   const b = base(p, lang), u = UI[lang];
-  const col = (title, ids) => `<div><b>${title}</b>${ids.map((id) => `<a href="${b}${urlPath(byId[id], lang)}">${byId[id].nav?.[lang] || byId[id].h1[lang]}</a>`).join('')}</div>`;
-  return `<footer><div class="wrap">
+  const col = (title, ids) => `<div><b>${title}</b>${ids.map((id) => `<a href="${b}${urlPath(byId[id], lang)}">${label(byId[id], lang)}</a>`).join('')}</div>`;
+  return `<footer><div class="wrap">${HOME_ONLY.includes(lang) ? `\n  <p class="ennote">${u.enNote}</p>` : ''}
   <div class="fcols">
     ${col(u.fMake, ['home', 'wall-board', 'moment-mate', 'moment-move', 'moment-position'])}
     ${col(u.fGift, ['gifts', 'gifts-xmas', 'gifts-coach', 'club'])}
@@ -186,7 +193,7 @@ function renderArticle(p, lang) {
   let body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>` + fig + p.body[lang];
   if (p.children) body += cardsHtml(p.children, p, lang);
   if (p.faq) body += faqHtml(p.faq[lang], lang);
-  return head(p, lang, p.title[lang], p.desc[lang], ld) + `<body>\n${fig ? PIECE_DEFS + '\n' : ''}${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art${p.wide ? ' wide' : ''}">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n</body></html>`;
+  return head(p, lang, p.title[lang], p.desc[lang], ld) + `<body>\n${fig ? PIECE_DEFS + '\n' : ''}${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art${p.wide ? ' wide' : ''}">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js"></script>\n</body></html>`;
 }
 function renderGame(p, lang) {
   const g = p.game, tx = GAME_TEXT[g.id], d = gameData(g, lang), sv = lang === 'sv', u = UI[lang];
@@ -207,20 +214,20 @@ function renderGame(p, lang) {
 <p>${u.movesNote}</p>
 <h2>${u.moreGames}</h2>` + cardsHtml(gamePages.filter((x) => x.id !== p.id).slice(0, 4).map((x) => x.id), p, lang);
   return head(p, lang, title, `${g.w} – ${black}, ${g.site} ${year}. ${tx.lead[lang]}`, [breadcrumbLd(p, lang)]) +
-    `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n</body></html>`;
+    `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js"></script>\n</body></html>`;
 }
 function renderGamesIndex(p, lang) {
   const b = base(p, lang);
   const cards = gamePages.map((x) => { const g = x.game, d = gameData(g, lang), ply = GAME_TEXT[g.id].ply; return `<a class="cardlink gamecard" href="${b}${urlPath(x, lang)}">${smallBoard(d.pos[ply], d.ft[ply - 1])}<b>${g[lang]}</b><span>${g.w} – ${(lang === 'en' && g.ben) || g.b}, ${g.date.slice(0, 4)}</span></a>`; }).join('');
   const body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>${p.body[lang]}<div class="cards">${cards}</div>`;
   return head(p, lang, p.title[lang], p.desc[lang], [breadcrumbLd(p, lang)]) +
-    `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n</body></html>`;
+    `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n<script src="${base(p, lang)}assets/reveal.js"></script>\n</body></html>`;
 }
 function renderTool(p, lang) {
   const b = base(p, lang), u = UI[lang];
   const tool = fs.readFileSync('src/tool.html', 'utf8').replace(/\{\{u\.(\w+)\}\}/g, (_, k) => { if (!(k in u)) throw new Error('Saknar UI-text ' + k); return u[k]; }).replace('{{placeholder}}', p.placeholder[lang]).replace('{{sample}}', esc(p.sample));
   const body = `<h1>${p.h1[lang]}</h1><p class="lead">${p.lead[lang]}</p>${tool}${p.body[lang]}` + faqHtml(p.faq[lang], lang);
-  const scripts = ['chess.js', 'board.js', 'tool.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');
+  const scripts = ['chess.js', 'board.js', 'tool.js', 'reveal.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');
   return head(p, lang, p.title[lang], p.desc[lang], [breadcrumbLd(p, lang), faqLd(p.faq[lang], lang)]) +
     `<body>\n${header(p, lang)}\n${crumbHtml(p, lang)}\n<main class="wrap art wide">${expand(body, p, lang)}</main>\n${footer(p, lang)}\n${scripts}\n</body></html>`;
 }
@@ -229,12 +236,12 @@ function renderHome(p, lang) {
   let home = fs.readFileSync('src/home.html', 'utf8');
   // Texterna i byggaren ligger i assets/i18n.js. Här skrivs de in i HTML:en så att sidan är läsbar utan skript.
   home = home.replace(/(<[^>]*\sdata-t="(\w+)"[^>]*>)([^<]*)/g, (m, open, key) => { if (!(key in t)) throw new Error('Saknar text ' + key); return open + esc(t[key]); });
-  const explore = `<section class="wrap explore"><h2>${UI[lang].explore}</h2>${cardsHtml(['wall-board', 'moment-mate', 'games', 'gifts', 'tool-pgn', 'guides'], p, lang)}</section>\n`;
+  const explore = HOME_ONLY.includes(lang) ? '' : `<section class="wrap explore"><h2>${UI[lang].explore}</h2>${cardsHtml(['wall-board', 'moment-mate', 'games', 'gifts', 'tool-pgn', 'guides'], p, lang)}</section>\n`;
   const kas = GAMES.find((g) => g.id === 'kasparov');
   home = home.replace('<!--ROOMFIG-->', `<figure class="roomfig">${roomPrint(kas, lang, GAME_TEXT.kasparov.ply, 50, 70)}<figcaption>${UI[lang].roomFig}</figcaption></figure>`);
   home += explore; // allt som inte är byggaren ligger efter den
   const faq = [1, 2, 3, 4].map((i) => [t['q' + i], t['a' + i]]);
-  const scripts = ['chess.js', 'board.js', 'i18n.js', 'games.js', 'builder.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');
+  const scripts = ['chess.js', 'board.js', 'i18n.js', 'i18n-more.js', 'games.js', 'builder.js', 'reveal.js'].map((s) => `<script src="${b}assets/${s}"></script>`).join('\n');
   return head(p, lang, p.title[lang], p.desc[lang], [orgLd(), faqLd(faq, lang)]) + `<body>\n${PIECE_DEFS}\n${header(p, lang)}\n<main>${home}</main>\n${footer(p, lang)}\n${scripts}\n</body></html>`;
 }
 
@@ -246,7 +253,7 @@ fs.writeFileSync('public/assets/games.js', '/* Genereras från src/games.json av
 fs.writeFileSync(path.join(OUT, 'assets/site.css'), fs.readFileSync('src/fonts.css', 'utf8') + fs.readFileSync('src/base.css', 'utf8') + fs.readFileSync('src/site.css', 'utf8'));
 const render = { home: renderHome, article: renderArticle, game: renderGame, games: renderGamesIndex, tool: renderTool };
 let n = 0;
-for (const p of ALL) for (const lang of LANGS) {
+for (const p of ALL) for (const lang of langsOf(p)) {
   const html = render[p.type](p, lang);
   const dir = path.join(OUT, urlPath(p, lang));
   fs.mkdirSync(dir, { recursive: true });
@@ -254,9 +261,9 @@ for (const p of ALL) for (const lang of LANGS) {
   n++;
 }
 // Rot: skicka vidare till rätt språk, med länkar för den som har skript avstängt.
-fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chessframe</title><meta name="robots" content="noindex"><link rel="alternate" hreflang="sv" href="${SITE.url}/sv/"><link rel="alternate" hreflang="en" href="${SITE.url}/en/"><script>location.replace(/^sv/i.test(navigator.language||'')?'sv/':'en/')</script></head><body><p><a href="sv/">Chessframe på svenska</a> · <a href="en/">Chessframe in English</a></p></body></html>`);
+fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Chessframe</title><meta name="robots" content="noindex"><link rel="alternate" hreflang="sv" href="${SITE.url}/sv/"><link rel="alternate" hreflang="en" href="${SITE.url}/en/"><script>location.replace(({sv:'sv',de:'de',nb:'no',no:'no',nn:'no',da:'da'}[(navigator.language||'').slice(0,2).toLowerCase()]||'en')+'/')</script></head><body><p><a href="sv/">Chessframe på svenska</a> · <a href="en/">Chessframe in English</a></p></body></html>`);
 fs.writeFileSync(path.join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Chessframe</title><meta name="robots" content="noindex"></head><body style="font-family:sans-serif;padding:40px"><h1>Sidan finns inte / Page not found</h1><p><a href="${SITE.url}/sv/">Chessframe på svenska</a> · <a href="${SITE.url}/en/">Chessframe in English</a></p></body></html>`);
-const sm = ALL.flatMap((p) => LANGS.map((l) => `<url><loc>${abs(p, l)}</loc>${LANGS.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${abs(p, a)}"/>`).join('')}</url>`)).join('\n');
+const sm = ALL.flatMap((p) => langsOf(p).map((l) => `<url><loc>${abs(p, l)}</loc>${langsOf(p).map((a) => `<xhtml:link rel="alternate" hreflang="${HTML_LANG[a] || a}" href="${abs(p, a)}"/>`).join('')}</url>`)).join('\n');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 console.log(`Byggde ${n} sidor till ${OUT}/`);

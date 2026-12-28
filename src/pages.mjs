@@ -5,11 +5,14 @@ const P = (sv, en) => ({ sv, en });
 
 export const PAGES = [
   {
-    id: 'home', type: 'home', path: P('', ''), nav: P('Bygg din tavla', 'Build your frame'),
+    id: 'home', type: 'home', path: { sv: '', en: '', de: '', no: '', da: '' }, nav: P('Bygg din tavla', 'Build your frame'),
     h1: P('Chessframe', 'Chessframe'),
-    title: P('Chessframe: inramad tavla av ditt schackparti', 'Chessframe: a framed print of your chess game'),
-    desc: P('Klistra in ett parti från Chess.com eller Lichess, välj draget du vill minnas och få det tryckt, inramat och hemskickat.',
+    title: { ...P('Chessframe: inramad tavla av ditt schackparti', 'Chessframe: a framed print of your chess game'), de: 'Chessframe: deine Schachpartie als gerahmter Druck', no: 'Chessframe: sjakkpartiet ditt som innrammet trykk', da: 'Chessframe: dit skakparti som indrammet tryk' },
+    desc: { ...P('Klistra in ett parti från Chess.com eller Lichess, välj draget du vill minnas och få det tryckt, inramat och hemskickat.',
       'Paste a game from Chess.com or Lichess, pick the move you want to remember, and get it printed, framed and delivered.'),
+      de: 'Füge eine Partie von Chess.com oder Lichess ein, wähle den Zug, an den du dich erinnern möchtest, und erhalte ihn gedruckt, gerahmt und geliefert.',
+      no: 'Lim inn et parti fra Chess.com eller Lichess, velg trekket du vil huske, og få det trykt, innrammet og sendt hjem.',
+      da: 'Indsæt et parti fra Chess.com eller Lichess, vælg det træk, du vil huske, og få det trykt, indrammet og sendt hjem.' },
   },
 
   /* ---------- Ögonblick ---------- */

@@ -75,10 +75,13 @@
         <div class="grp"><b data-t="gFrame">Ram</b><div class="opts" id="frameOpts"></div></div>
         <div class="grp"><b data-t="gBoard">Bräde</b><div class="opts" id="themeOpts"></div></div>
         <div class="grp"><b data-t="gPieces">Pjäser</b><div class="opts" id="psetOpts"></div><p class="msg" id="psetMsg" aria-live="polite"></p></div>
+        <label class="chk addon"><input type="checkbox" id="oFull"><span><span data-t="oFull"></span> <b id="oFullP"></b></span></label>
+        <details class="more">
+          <summary data-t="moreOpts">Text och detaljer</summary>
+          <div class="morebody">
         <label class="f" for="title"><span data-t="lTitle" style="font-weight:600;color:inherit">Rubrik</span><input type="text" id="title" maxlength="60"></label>
         <label class="f" for="sub"><span data-t="lSub" style="font-weight:600;color:inherit">Underrad</span><input type="text" id="sub" maxlength="80"></label>
         <div class="grp">
-          <label class="chk"><input type="checkbox" id="oFull"><span><span data-t="oFull"></span> <b id="oFullP"></b></span></label>
           <label class="chk"><input type="checkbox" id="oElo"><span data-t="oElo">Visa spelarnas rating (Elo)</span></label>
           <div class="elo" id="eloRow" hidden>
             <label class="f" for="eloW"><span data-t="eloW" style="font-weight:600;color:inherit">Vit</span><input type="text" id="eloW" maxlength="6" inputmode="numeric"></label>
@@ -92,6 +95,8 @@
           <label class="chk"><input type="checkbox" id="oFlip"><span data-t="oFlip">Svart längst ner</span></label>
           <label class="chk"><input type="checkbox" id="oSv"><span data-t="oSv">Svenska pjäsbokstäver (K D T L S)</span></label>
         </div>
+          </div>
+        </details>
       </div>
 
       <div class="card">
