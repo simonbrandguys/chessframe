@@ -2,7 +2,8 @@
 // BYT FÖRE LANSERING: url och email är platshållare.
 export const SITE = {
   name: 'Chessframe',
-  url: 'https://chessframe.example',
+  // SITE_URL kan sättas i miljön, till exempel av förhandsversionen på GitHub Pages.
+  url: (process.env.SITE_URL || 'https://chessframe.example').replace(/\/$/, ''),
   email: 'hello@chessframe.example',
 };
 

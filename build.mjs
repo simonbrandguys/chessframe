@@ -15,6 +15,8 @@ const GAMES = JSON.parse(fs.readFileSync('src/games.json', 'utf8'));
 const LANGS = ['sv', 'en'];
 const OUT = 'dist';
 const esc = CF.esc;
+// NOINDEX=1 döljer hela sajten för sökmotorer. Används av förhandsversionen.
+const NOINDEX = process.env.NOINDEX === '1';
 
 /* ---------- sidregister ---------- */
 const gamePages = GAMES.map((g) => ({
@@ -88,7 +90,7 @@ function head(p, lang, title, desc, jsonld) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}">${NOINDEX ? '\n<meta name="robots" content="noindex, nofollow">' : ''}
 <link rel="canonical" href="${abs(p, lang)}">
 ${alts}
 <meta property="og:type" content="website">
@@ -230,5 +232,5 @@ fs.writeFileSync(path.join(OUT, 'index.html'), `<!DOCTYPE html><html lang="en"><
 fs.writeFileSync(path.join(OUT, '404.html'), `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Chessframe</title><meta name="robots" content="noindex"></head><body style="font-family:sans-serif;padding:40px"><h1>Sidan finns inte / Page not found</h1><p><a href="${SITE.url}/sv/">Chessframe på svenska</a> · <a href="${SITE.url}/en/">Chessframe in English</a></p></body></html>`);
 const sm = ALL.flatMap((p) => LANGS.map((l) => `<url><loc>${abs(p, l)}</loc>${LANGS.map((a) => `<xhtml:link rel="alternate" hreflang="${a}" href="${abs(p, a)}"/>`).join('')}</url>`)).join('\n');
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sm}\n</urlset>\n`);
-fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE.url}/sitemap.xml\n`);
 console.log(`Byggde ${n} sidor till ${OUT}/`);

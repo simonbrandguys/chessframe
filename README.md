@@ -16,6 +16,15 @@ npm run serve         # bygger och startar en lokal server
 `dist/` är färdig att lägga upp på vilken statisk webbhost som helst.
 Mappen checkas inte in.
 
+## Förhandsversion
+
+Varje ändring på `main` byggs och läggs upp på GitHub Pages av
+`.github/workflows/preview.yml`:
+https://simonbrandguys.github.io/chessframe/
+
+Förhandsversionen är dold för sökmotorer. Pages måste vara påslaget en gång
+under Settings → Pages → Source: GitHub Actions.
+
 ## Struktur
 
 | Sökväg | Innehåll |
